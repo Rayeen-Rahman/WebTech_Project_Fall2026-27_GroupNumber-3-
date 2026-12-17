@@ -154,9 +154,6 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 
     if($EventTitleError == "" && $EventDateError == "" && $EventTimeError == "" && $VenueError == "" && $CategoryError == "" && $AvailableSeatsError == "" && $DescriptionError == "")
     {
-        $_SESSION["last_added_event"] = $EventTitle;
-        setcookie("last_event_category", $Category, time() + 86400, "/");
-        $Message = "Event form validated successfully!";
         $db = new Database();
         if($db->eventTitleExist($EventTitle))
         {
