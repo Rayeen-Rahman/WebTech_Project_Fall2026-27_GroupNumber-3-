@@ -36,8 +36,8 @@ include "../../Controller/NoticeController.php";
                     <tr>
                         <td><label for="NoticeTitle">Notice Title :</label></td>
                         <td>
-                            <input type="text" id="NoticeTitle" name="NoticeTitle" placeholder="Enter Notice Title">
-                            <p class="error" id="NoticeTitleError"></p>
+                            <input type="text" id="NoticeTitle" name="NoticeTitle" placeholder="Enter Notice Title" value="<?php echo htmlspecialchars($NoticeTitle); ?>">
+                            <p class="error" id="NoticeTitleError"><?php echo $NoticeTitleError; ?></p>
                         </td>
                     </tr>
                     <tr>
@@ -45,11 +45,11 @@ include "../../Controller/NoticeController.php";
                         <td>
                             <select id="TargetAudience" name="TargetAudience">
                                 <option value="">Select Audience</option>
-                                <option value="All Users">All Users</option>
-                                <option value="Students">Students</option>
-                                <option value="Organizers">Organizers</option>
+                                <option value="All Users" <?php if($TargetAudience == "All Users") echo "selected"; ?>>All Users</option>
+                                <option value="Students" <?php if($TargetAudience == "Students") echo "selected"; ?>>Students</option>
+                                <option value="Organizers" <?php if($TargetAudience == "Organizers") echo "selected"; ?>>Organizers</option>
                             </select>
-                            <p class="error" id="TargetAudienceError"></p>
+                            <p class="error" id="TargetAudienceError"><?php echo $TargetAudienceError; ?></p>
                         </td>
                     </tr>
                     <tr>
@@ -57,38 +57,38 @@ include "../../Controller/NoticeController.php";
                         <td>
                             <select id="Priority" name="Priority">
                                 <option value="">Select Priority</option>
-                                <option value="Normal">Normal</option>
-                                <option value="Important">Important</option>
-                                <option value="Urgent">Urgent</option>
+                                <option value="Normal" <?php if($Priority == "Normal") echo "selected"; ?>>Normal</option>
+                                <option value="Important" <?php if($Priority == "Important") echo "selected"; ?>>Important</option>
+                                <option value="Urgent" <?php if($Priority == "Urgent") echo "selected"; ?>>Urgent</option>
                             </select>
-                            <p class="error" id="PriorityError"></p>
+                            <p class="error" id="PriorityError"><?php echo $PriorityError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="PublishDate">Publish Date :</label></td>
                         <td>
-                            <input type="date" id="PublishDate" name="PublishDate">
-                            <p class="error" id="PublishDateError"></p>
+                            <input type="date" id="PublishDate" name="PublishDate" value="<?php echo htmlspecialchars($PublishDate); ?>">
+                            <p class="error" id="PublishDateError"><?php echo $PublishDateError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="ExpiryDate">Expiry Date :</label></td>
                         <td>
-                            <input type="date" id="ExpiryDate" name="ExpiryDate">
-                            <p class="error" id="ExpiryDateError"></p>
+                            <input type="date" id="ExpiryDate" name="ExpiryDate" value="<?php echo htmlspecialchars($ExpiryDate); ?>">
+                            <p class="error" id="ExpiryDateError"><?php echo $ExpiryDateError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="NoticeMessage">Notice Message :</label></td>
                         <td>
-                            <textarea id="NoticeMessage" name="NoticeMessage" rows="6" placeholder="Write your notice message"></textarea>
-                            <p class="error" id="NoticeMessageError"></p>
+                            <textarea id="NoticeMessage" name="NoticeMessage" rows="6" placeholder="Write your notice message"><?php echo htmlspecialchars($NoticeMessage); ?></textarea>
+                            <p class="error" id="NoticeMessageError"><?php echo $NoticeMessageError; ?></p>
                         </td>
                     </tr>
                 </table>
             </fieldset>
 
-            <p id="ResultText"></p>
+            <p id="ResultText" class="<?php echo ($Message != "") ? "success" : ""; ?>"><?php echo htmlspecialchars($Message); ?></p>
 
             <input type="submit" id="submit" value="Publish Notice">
             <input type="reset" id="reset" value="Reset">
