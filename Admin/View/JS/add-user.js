@@ -76,16 +76,12 @@ function validateUser() {
 
     let result = document.getElementById("ResultText");
 
-    if (valid) {
-        result.className = "success";
-        result.innerHTML = "User form is valid!";
-    }
-    else {
+    if (!valid) {
         result.className = "failed";
         result.innerHTML = "Please fix the errors marked in red.";
     }
 
-    return false;   // validation-only
+    return valid;
 }
 
 // ---------- Clear All Errors ----------

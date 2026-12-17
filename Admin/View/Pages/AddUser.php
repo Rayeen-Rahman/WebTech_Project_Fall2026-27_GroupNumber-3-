@@ -36,29 +36,29 @@ include "../../Controller/AddUserController.php";
                     <tr>
                         <td><label for="FullName">Full Name :</label></td>
                         <td>
-                            <input type="text" id="FullName" name="FullName" placeholder="Enter Full Name">
-                            <p class="error" id="FullNameError"></p>
+                            <input type="text" id="FullName" name="FullName" placeholder="Enter Full Name" value="<?php echo htmlspecialchars($FullName); ?>">
+                            <p class="error" id="FullNameError"><?php echo $FullNameError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="UserID">User ID :</label></td>
                         <td>
-                            <input type="text" id="UserID" name="UserID" placeholder="Example: USR-1234">
-                            <p class="error" id="UserIDError"></p>
+                            <input type="text" id="UserID" name="UserID" placeholder="Example: USR-1234" value="<?php echo htmlspecialchars($UserID); ?>">
+                            <p class="error" id="UserIDError"><?php echo $UserIDError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="Email">Email :</label></td>
                         <td>
-                            <input type="text" id="Email" name="Email" placeholder="Enter Email Address">
-                            <p class="error" id="EmailError"></p>
+                            <input type="text" id="Email" name="Email" placeholder="Enter Email Address" value="<?php echo htmlspecialchars($Email); ?>">
+                            <p class="error" id="EmailError"><?php echo $EmailError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="Phone">Phone :</label></td>
                         <td>
-                            <input type="text" id="Phone" name="Phone" placeholder="01XXXXXXXXX">
-                            <p class="error" id="PhoneError"></p>
+                            <input type="text" id="Phone" name="Phone" placeholder="01XXXXXXXXX" value="<?php echo htmlspecialchars($Phone); ?>">
+                            <p class="error" id="PhoneError"><?php echo $PhoneError; ?></p>
                         </td>
                     </tr>
                     <tr>
@@ -66,10 +66,10 @@ include "../../Controller/AddUserController.php";
                         <td>
                             <select id="UserType" name="UserType">
                                 <option value="">Select User Type</option>
-                                <option value="Organizer">Organizer</option>
-                                <option value="Student">Student</option>
+                                <option value="Organizer" <?php if($UserType == "Organizer") echo "selected"; ?>>Organizer</option>
+                                <option value="Student" <?php if($UserType == "Student") echo "selected"; ?>>Student</option>
                             </select>
-                            <p class="error" id="UserTypeError"></p>
+                            <p class="error" id="UserTypeError"><?php echo $UserTypeError; ?></p>
                         </td>
                     </tr>
                 </table>
@@ -81,28 +81,28 @@ include "../../Controller/AddUserController.php";
                     <tr>
                         <td><label for="Username">Username :</label></td>
                         <td>
-                            <input type="text" id="Username" name="Username" placeholder="Enter Username">
-                            <p class="error" id="UsernameError"></p>
+                            <input type="text" id="Username" name="Username" placeholder="Enter Username" value="<?php echo htmlspecialchars($Username); ?>">
+                            <p class="error" id="UsernameError"><?php echo $UsernameError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="Password">Password :</label></td>
                         <td>
                             <input type="password" id="Password" name="Password" placeholder="Enter Password">
-                            <p class="error" id="PasswordError"></p>
+                            <p class="error" id="PasswordError"><?php echo $PasswordError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="ConfirmPassword">Confirm Password :</label></td>
                         <td>
                             <input type="password" id="ConfirmPassword" name="ConfirmPassword" placeholder="Confirm Password">
-                            <p class="error" id="ConfirmPasswordError"></p>
+                            <p class="error" id="ConfirmPasswordError"><?php echo $ConfirmPasswordError; ?></p>
                         </td>
                     </tr>
                 </table>
             </fieldset>
 
-            <p id="ResultText"></p>
+            <p id="ResultText" class="<?php echo ($Message != "") ? "success" : ""; ?>"><?php echo htmlspecialchars($Message); ?></p>
 
             <input type="submit" id="submit" value="Add User">
             <input type="reset" id="reset" value="Reset">
