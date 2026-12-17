@@ -36,29 +36,29 @@ include "../../Controller/AddEventController.php";
                     <tr>
                         <td><label for="EventTitle">Event Title :</label></td>
                         <td>
-                            <input type="text" id="EventTitle" name="EventTitle" placeholder="Enter Event Title">
-                            <p class="error" id="EventTitleError"></p>
+                            <input type="text" id="EventTitle" name="EventTitle" placeholder="Enter Event Title" value="<?php echo htmlspecialchars($EventTitle); ?>">
+                            <p class="error" id="EventTitleError"><?php echo $EventTitleError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="EventDate">Event Date :</label></td>
                         <td>
-                            <input type="date" id="EventDate" name="EventDate">
-                            <p class="error" id="EventDateError"></p>
+                            <input type="date" id="EventDate" name="EventDate" value="<?php echo htmlspecialchars($EventDate); ?>">
+                            <p class="error" id="EventDateError"><?php echo $EventDateError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="EventTime">Event Time :</label></td>
                         <td>
-                            <input type="time" id="EventTime" name="EventTime">
-                            <p class="error" id="EventTimeError"></p>
+                            <input type="time" id="EventTime" name="EventTime" value="<?php echo htmlspecialchars($EventTime); ?>">
+                            <p class="error" id="EventTimeError"><?php echo $EventTimeError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="Venue">Venue :</label></td>
                         <td>
-                            <input type="text" id="Venue" name="Venue" placeholder="Enter Event Venue">
-                            <p class="error" id="VenueError"></p>
+                            <input type="text" id="Venue" name="Venue" placeholder="Enter Event Venue" value="<?php echo htmlspecialchars($Venue); ?>">
+                            <p class="error" id="VenueError"><?php echo $VenueError; ?></p>
                         </td>
                     </tr>
                     <tr>
@@ -66,34 +66,34 @@ include "../../Controller/AddEventController.php";
                         <td>
                             <select id="Category" name="Category">
                                 <option value="">Select Category</option>
-                                <option value="Workshop">Workshop</option>
-                                <option value="Seminar">Seminar</option>
-                                <option value="Competition">Competition</option>
-                                <option value="Cultural">Cultural</option>
-                                <option value="Sports">Sports</option>
-                                <option value="Other">Other</option>
+                                <option value="Workshop" <?php if($Category == "Workshop") echo "selected"; ?>>Workshop</option>
+                                <option value="Seminar" <?php if($Category == "Seminar") echo "selected"; ?>>Seminar</option>
+                                <option value="Competition" <?php if($Category == "Competition") echo "selected"; ?>>Competition</option>
+                                <option value="Cultural" <?php if($Category == "Cultural") echo "selected"; ?>>Cultural</option>
+                                <option value="Sports" <?php if($Category == "Sports") echo "selected"; ?>>Sports</option>
+                                <option value="Other" <?php if($Category == "Other") echo "selected"; ?>>Other</option>
                             </select>
-                            <p class="error" id="CategoryError"></p>
+                            <p class="error" id="CategoryError"><?php echo $CategoryError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="AvailableSeats">Available Seats :</label></td>
                         <td>
-                            <input type="number" id="AvailableSeats" name="AvailableSeats" placeholder="Enter Number of Seats">
-                            <p class="error" id="AvailableSeatsError"></p>
+                            <input type="number" id="AvailableSeats" name="AvailableSeats" placeholder="Enter Number of Seats" value="<?php echo htmlspecialchars($AvailableSeats); ?>">
+                            <p class="error" id="AvailableSeatsError"><?php echo $AvailableSeatsError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="Description">Description :</label></td>
                         <td>
-                            <textarea id="Description" name="Description" rows="5" placeholder="Write Event Description"></textarea>
-                            <p class="error" id="DescriptionError"></p>
+                            <textarea id="Description" name="Description" rows="5" placeholder="Write Event Description"><?php echo htmlspecialchars($Description); ?></textarea>
+                            <p class="error" id="DescriptionError"><?php echo $DescriptionError; ?></p>
                         </td>
                     </tr>
                 </table>
             </fieldset>
 
-            <p id="ResultText"></p>
+            <p id="ResultText" class="<?php echo ($Message != "") ? "success" : ""; ?>"><?php echo htmlspecialchars($Message); ?></p>
 
             <input type="submit" id="submit" value="Add Event">
             <input type="reset" id="reset" value="Reset">
