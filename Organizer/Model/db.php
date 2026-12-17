@@ -65,5 +65,30 @@ class Database
         }
         return null;
     }
+
+
+
+    public function eventExist($eventTitle, $eventDate, $venue)
+    {
+        $sql = "SELECT id FROM events WHERE event_title = ? AND event_date = ? AND venue = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("sss", $eventTitle, $eventDate, $venue);
+        $stmt->execute();
+        $stmt->store_result();
+        $exist = $stmt->num_rows > 0;
+        $stmt->close();
+        return $exist;
+    }
+
+     public function createEvent($eventTitle, $eventDate, $eventTime, $venue, $category, $seats, $description)
+    {
+        $sql = "INSERT INTO events (event_title, event_date, event_time, venue, category, seats, description) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        $stmt = $this->conn->prepare($sql);
+        $seatsInt = (int)$seats;
+        $stmt->bind_param("sssssis", $eventTitle, $eventDate, $eventTime, $venue, $category, $seatsInt, $description);
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
+    }
 }
 ?>
