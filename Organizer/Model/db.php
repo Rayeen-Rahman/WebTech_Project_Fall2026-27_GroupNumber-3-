@@ -1,0 +1,69 @@
+<?php
+class Database
+{
+    private $host = "localhost";
+    private $user = "root";
+    private $pass = "";
+    private $dbname = "campus_event_board";
+
+    private $conn;
+
+    public function __construct()
+    {
+        $this->conn = new mysqli($this->host, $this->user, $this->pass, $this->dbname);
+        if($this->conn->connect_error)
+        {
+            die("Database connection failed: " . $this->conn->connect_error);
+        }
+        $this->conn->set_charset("utf8mb4");
+    }
+
+    public function __destruct()
+    {
+        if($this->conn)
+        {
+            $this->conn->close();
+        }
+    }
+
+    public function organizerExist($OrganizerID, $Email)
+    {
+        $sql = "SELECT id FROM organizers WHERE organizer_id = ? OR email = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ss", $OrganizerID, $Email);
+        $stmt->execute();
+        $stmt->store_result();
+        $exist = $stmt->num_rows > 0;
+        $stmt->close();
+        return $exist;
+    }
+
+    public function createOrganizer($ClubName, $OrganizerID, $Department, $ContactName, $Email, $Phone, $Password)
+    {
+        $hashpassword = password_hash($Password, PASSWORD_DEFAULT);
+        $sql = "INSERT INTO organizers (club_name, organizer_id, department, contact_name, email, phone, password) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("sssssss", $ClubName, $OrganizerID, $Department, $ContactName, $Email, $Phone, $hashpassword);
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
+    }
+
+    public function loginOrganizer($OrganizerID, $Email, $Password)
+    {
+        $sql = "SELECT id, club_name, organizer_id, department, contact_name, email, password FROM organizers WHERE organizer_id = ? AND email = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ss", $OrganizerID, $Email);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $organizer = $result->fetch_assoc();
+        $stmt->close();
+
+        if($organizer && password_verify($Password, $organizer["password"]))
+        {
+            return $organizer;
+        }
+        return null;
+    }
+}
+?>
