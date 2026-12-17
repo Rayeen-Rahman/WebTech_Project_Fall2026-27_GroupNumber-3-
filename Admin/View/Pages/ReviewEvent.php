@@ -27,6 +27,7 @@ include "../../Controller/ReviewEventController.php";
         </nav>
 
         <h2>Review Event</h2>
+        <p style="text-align: center;">Logged in as: <strong><?php echo htmlspecialchars($LoggedInAdmin); ?></strong></p>
 
         <form class="review-form" method="post" action="" onsubmit="return validateReview()" onreset="clearAllErrors()">
 

@@ -3,6 +3,14 @@ require_once __DIR__ . "/../Model/db.php";
 
 session_start();
 
+if(!isset($_SESSION["loged_in"]) || $_SESSION["loged_in"] !== true)
+{
+    header("Location: Login.php");
+    exit();
+}
+
+$LoggedInAdmin = $_SESSION["username"] ?? ($_SESSION["admin_id"] ?? "Admin");
+
 function validateEventID($EventID)
 {
     if($EventID == "")
@@ -76,6 +84,11 @@ $EventID = $EventTitle = $OrganizerEmail = $Decision = $Reason = "";
 $EventIDError = $EventTitleError = $OrganizerEmailError = $DecisionError = $ReasonError = "";
 $Message = "";
 
+if(isset($_COOKIE["last_review_decision"]))
+{
+    $Decision = $_COOKIE["last_review_decision"];
+}
+
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
     $EventID = trim($_POST["EventID"] ?? "");
@@ -92,6 +105,8 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 
     if($EventIDError == "" && $EventTitleError == "" && $OrganizerEmailError == "" && $DecisionError == "" && $ReasonError == "")
     {
+        $_SESSION["last_reviewed_event"] = $EventID;
+        setcookie("last_review_decision", $Decision, time() + 86400, "/");
         $Message = "Event review validated successfully!";
     }
 }
