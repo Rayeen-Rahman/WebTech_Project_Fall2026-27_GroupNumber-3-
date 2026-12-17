@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . "/../Model/db.php";
+
 session_start();
 function validateEventTitle($eventTitle)
 {
@@ -120,16 +122,25 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
         $categoryError == "" &&
         $seatsError == "" &&
         $descriptionError == ""
-    ) {
-        $_SESSION["event_created"] = true;
-        $_SESSION["event_title"] = $eventTitle;
-        $eventResult = "All information is valid! Event form completed.";
+    )
 
-        if ($Remember) {
-            setcookie("remember_event", $eventTitle, time() + 86400, "/");
+    {
+        $db = new Database();
+        if ($db->eventExist($eventTitle, $eventDate, $venue)) {
+            $titleError = "This event already exists at the same date and venue.";
+        } else if ($db->createEvent($eventTitle, $eventDate, $eventTime, $venue, $category, $seats, $description)) {
+            $_SESSION["event_created"] = true;
+            $_SESSION["event_title"] = $eventTitle;
+            $eventResult = "Event created successfully!";
+
+            if ($Remember) {
+                setcookie("remember_event", $eventTitle, time() + 86400, "/");
+            } else {
+                setcookie("remember_event", "", time() - 86400, "/");
+            }
         } else {
-            setcookie("remember_event", "", time() - 86400, "/");
+            $eventResult = "Event creation failed, try again.";
         }
-    }
+}
 }
 ?>
