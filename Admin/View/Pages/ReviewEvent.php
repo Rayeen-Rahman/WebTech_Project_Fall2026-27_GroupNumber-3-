@@ -36,22 +36,22 @@ include "../../Controller/ReviewEventController.php";
                     <tr>
                         <td><label for="EventID">Event ID :</label></td>
                         <td>
-                            <input type="text" id="EventID" name="EventID" placeholder="Example: EVT-1234">
-                            <p class="error" id="EventIDError"></p>
+                            <input type="text" id="EventID" name="EventID" placeholder="Example: EVT-1234" value="<?php echo htmlspecialchars($EventID); ?>">
+                            <p class="error" id="EventIDError"><?php echo $EventIDError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="EventTitle">Event Title :</label></td>
                         <td>
-                            <input type="text" id="EventTitle" name="EventTitle" placeholder="Enter Event Title">
-                            <p class="error" id="EventTitleError"></p>
+                            <input type="text" id="EventTitle" name="EventTitle" placeholder="Enter Event Title" value="<?php echo htmlspecialchars($EventTitle); ?>">
+                            <p class="error" id="EventTitleError"><?php echo $EventTitleError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="OrganizerEmail">Organizer Email :</label></td>
                         <td>
-                            <input type="text" id="OrganizerEmail" name="OrganizerEmail" placeholder="Enter Organizer Email">
-                            <p class="error" id="OrganizerEmailError"></p>
+                            <input type="text" id="OrganizerEmail" name="OrganizerEmail" placeholder="Enter Organizer Email" value="<?php echo htmlspecialchars($OrganizerEmail); ?>">
+                            <p class="error" id="OrganizerEmailError"><?php echo $OrganizerEmailError; ?></p>
                         </td>
                     </tr>
                 </table>
@@ -65,23 +65,23 @@ include "../../Controller/ReviewEventController.php";
                         <td>
                             <select id="Decision" name="Decision" onchange="toggleReason()">
                                 <option value="">Select Decision</option>
-                                <option value="Approve">Approve</option>
-                                <option value="Reject">Reject</option>
+                                <option value="Approve" <?php if($Decision == "Approve") echo "selected"; ?>>Approve</option>
+                                <option value="Reject" <?php if($Decision == "Reject") echo "selected"; ?>>Reject</option>
                             </select>
-                            <p class="error" id="DecisionError"></p>
+                            <p class="error" id="DecisionError"><?php echo $DecisionError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="Reason">Rejection Reason :</label></td>
                         <td>
-                            <textarea id="Reason" name="Reason" rows="4" placeholder="Enter reason if rejected"></textarea>
-                            <p class="error" id="ReasonError"></p>
+                            <textarea id="Reason" name="Reason" rows="4" placeholder="Enter reason if rejected" <?php if($Decision == "Approve") echo "disabled"; ?>><?php echo htmlspecialchars($Reason); ?></textarea>
+                            <p class="error" id="ReasonError"><?php echo $ReasonError; ?></p>
                         </td>
                     </tr>
                 </table>
             </fieldset>
 
-            <p id="ResultText"></p>
+            <p id="ResultText" class="<?php echo ($Message != "") ? "success" : ""; ?>"><?php echo htmlspecialchars($Message); ?></p>
 
             <input type="submit" id="submit" value="Submit Review">
             <input type="reset" id="reset" value="Reset">

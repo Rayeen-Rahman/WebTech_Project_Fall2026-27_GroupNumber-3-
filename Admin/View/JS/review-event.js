@@ -73,18 +73,13 @@ function validateReview()
 
     let result = document.getElementById("ResultText");
 
-    if (valid)
-    {
-        result.className = "success";
-        result.innerHTML = "Event review submitted successfully!";
-    }
-    else
+    if (!valid)
     {
         result.className = "failed";
         result.innerHTML = "Please fix the errors marked in red.";
     }
 
-    return false;   // validation-only: no server yet
+    return valid;
 }
 
 // ---------- Clear All Errors ----------
