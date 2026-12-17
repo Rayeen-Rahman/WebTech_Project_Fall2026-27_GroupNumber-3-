@@ -27,6 +27,7 @@ include "../../Controller/AddEventController.php";
         </nav>
 
         <h2>Add Event</h2>
+        <p style="text-align: center;">Logged in as: <strong><?php echo htmlspecialchars($LoggedInAdmin); ?></strong></p>
 
         <form class="add-event-form" method="post" action="" onsubmit="return validateEvent()" onreset="clearAllErrors()">
 

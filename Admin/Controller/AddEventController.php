@@ -3,6 +3,14 @@ require_once __DIR__ . "/../Model/db.php";
 
 session_start();
 
+if(!isset($_SESSION["loged_in"]) || $_SESSION["loged_in"] !== true)
+{
+    header("Location: Login.php");
+    exit();
+}
+
+$LoggedInAdmin = $_SESSION["username"] ?? ($_SESSION["admin_id"] ?? "Admin");
+
 function validateEventTitle($EventTitle)
 {
     if($EventTitle == "")
@@ -105,6 +113,11 @@ $EventTitle = $EventDate = $EventTime = $Venue = $Category = $AvailableSeats = $
 $EventTitleError = $EventDateError = $EventTimeError = $VenueError = $CategoryError = $AvailableSeatsError = $DescriptionError = "";
 $Message = "";
 
+if(isset($_COOKIE["last_event_category"]))
+{
+    $Category = $_COOKIE["last_event_category"];
+}
+
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
     $EventTitle = trim($_POST["EventTitle"] ?? "");
@@ -125,6 +138,8 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 
     if($EventTitleError == "" && $EventDateError == "" && $EventTimeError == "" && $VenueError == "" && $CategoryError == "" && $AvailableSeatsError == "" && $DescriptionError == "")
     {
+        $_SESSION["last_added_event"] = $EventTitle;
+        setcookie("last_event_category", $Category, time() + 86400, "/");
         $Message = "Event form validated successfully!";
     }
 }
