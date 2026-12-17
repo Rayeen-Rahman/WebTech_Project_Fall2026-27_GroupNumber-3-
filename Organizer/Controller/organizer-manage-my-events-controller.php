@@ -1,4 +1,6 @@
 <?php
+session_start();
+
 function validateEventID($eventID)
 {
     if ($eventID == "") {
@@ -103,6 +105,11 @@ $eventID = $eventTitle = $eventDate = $eventTime = $venue = $category = $seats =
 $idError = $titleError = $dateError = $timeError = $venueError = $categoryError = $seatsError = $descriptionError = $actionError = "";
 $manageResult = "";
 
+// Read Cookie
+if (isset($_COOKIE["last_managed_event"])) {
+    $eventID = $_COOKIE["last_managed_event"];
+}
+
 // POST Method
 if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
     $eventID = trim($_POST["eventID"] ?? "");
@@ -139,6 +146,15 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
         $descriptionError == "" &&
         $actionError == ""
     ) {
+        $_SESSION["managed_event_id"] = $eventID;
+        $_SESSION["managed_action"] = $action;
+
+        if ($action === "Delete") {
+            setcookie("last_managed_event", "", time() - 86400, "/");
+        } else {
+            setcookie("last_managed_event", $eventID, time() + 86400, "/");
+        }
+
         $manageResult = "Validation passed! Ready for database action (" . $action . ").";
     }
 }
