@@ -90,5 +90,41 @@ class Database
         $stmt->close();
         return $success;
     }
+
+    public function eventExistsById($eventID)
+    {
+        $sql = "SELECT id FROM events WHERE id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $idInt = (int)$eventID;
+        $stmt->bind_param("i", $idInt);
+        $stmt->execute();
+        $stmt->store_result();
+        $exist = $stmt->num_rows > 0;
+        $stmt->close();
+        return $exist;
+    }
+
+    public function updateEvent($eventID, $eventTitle, $eventDate, $eventTime, $venue, $category, $seats, $description)
+    {
+        $sql = "UPDATE events SET event_title = ?, event_date = ?, event_time = ?, venue = ?, category = ?, seats = ?, description = ? WHERE id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $seatsInt = (int)$seats;
+        $idInt = (int)$eventID;
+        $stmt->bind_param("sssssisi", $eventTitle, $eventDate, $eventTime, $venue, $category, $seatsInt, $description, $idInt);
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
+    }
+
+    public function deleteEvent($eventID)
+    {
+        $sql = "DELETE FROM events WHERE id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $idInt = (int)$eventID;
+        $stmt->bind_param("i", $idInt);
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
+    }
 }
 ?>

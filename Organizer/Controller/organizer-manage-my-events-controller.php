@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . "/../Model/db.php";
+
 session_start();
 
 function validateEventID($eventID)
@@ -146,16 +148,30 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
         $descriptionError == "" &&
         $actionError == ""
     ) {
-        $_SESSION["managed_event_id"] = $eventID;
-        $_SESSION["managed_action"] = $action;
+        $db = new Database();
 
-        if ($action === "Delete") {
-            setcookie("last_managed_event", "", time() - 86400, "/");
-        } else {
-            setcookie("last_managed_event", $eventID, time() + 86400, "/");
+        if (!$db->eventExistsById($eventID)) {
+            $idError = "Event ID not found.";
+        } elseif ($action === "Edit") {
+            if ($db->updateEvent($eventID, $eventTitle, $eventDate, $eventTime, $venue, $category, $seats, $description)) {
+                $_SESSION["managed_event_id"] = $eventID;
+                $_SESSION["managed_action"] = $action;
+                setcookie("last_managed_event", $eventID, time() + 86400, "/");
+                $manageResult = "Event updated successfully!";
+            } else {
+                $manageResult = "Failed to update event, please try again.";
+            }
+        } elseif ($action === "Delete") {
+            if ($db->deleteEvent($eventID)) {
+                $_SESSION["managed_event_id"] = $eventID;
+                $_SESSION["managed_action"] = $action;
+                setcookie("last_managed_event", "", time() - 86400, "/");
+                $manageResult = "Event deleted successfully!";
+                $eventID = $eventTitle = $eventDate = $eventTime = $venue = $category = $seats = $description = $action = "";
+            } else {
+                $manageResult = "Failed to delete event, please try again.";
+            }
         }
-
-        $manageResult = "Validation passed! Ready for database action (" . $action . ").";
     }
 }
 ?>
