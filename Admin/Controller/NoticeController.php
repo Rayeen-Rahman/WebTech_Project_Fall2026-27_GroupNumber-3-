@@ -3,6 +3,14 @@ require_once __DIR__ . "/../Model/db.php";
 
 session_start();
 
+if(!isset($_SESSION["loged_in"]) || $_SESSION["loged_in"] !== true)
+{
+    header("Location: Login.php");
+    exit();
+}
+
+$LoggedInAdmin = $_SESSION["username"] ?? ($_SESSION["admin_id"] ?? "Admin");
+
 function validateNoticeTitle($NoticeTitle)
 {
     if($NoticeTitle == "")
@@ -97,6 +105,11 @@ $NoticeTitle = $TargetAudience = $Priority = $PublishDate = $ExpiryDate = $Notic
 $NoticeTitleError = $TargetAudienceError = $PriorityError = $PublishDateError = $ExpiryDateError = $NoticeMessageError = "";
 $Message = "";
 
+if(isset($_COOKIE["last_notice_audience"]))
+{
+    $TargetAudience = $_COOKIE["last_notice_audience"];
+}
+
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
     $NoticeTitle = trim($_POST["NoticeTitle"] ?? "");
@@ -115,6 +128,8 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 
     if($NoticeTitleError == "" && $TargetAudienceError == "" && $PriorityError == "" && $PublishDateError == "" && $ExpiryDateError == "" && $NoticeMessageError == "")
     {
+        $_SESSION["last_notice_title"] = $NoticeTitle;
+        setcookie("last_notice_audience", $TargetAudience, time() + 86400, "/");
         $Message = "Notice form validated successfully!";
     }
 }

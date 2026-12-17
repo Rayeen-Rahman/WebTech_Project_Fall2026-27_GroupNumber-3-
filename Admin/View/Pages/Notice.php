@@ -27,6 +27,7 @@ include "../../Controller/NoticeController.php";
         </nav>
 
         <h2>Admin Notice</h2>
+        <p style="text-align: center;">Logged in as: <strong><?php echo htmlspecialchars($LoggedInAdmin); ?></strong></p>
 
         <form class="notice-form" method="post" action="" onsubmit="return validateNotice()" onreset="clearAllErrors()">
 
