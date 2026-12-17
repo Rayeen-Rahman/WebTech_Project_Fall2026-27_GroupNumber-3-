@@ -37,7 +37,7 @@ include "../../Controller/NoticeController.php";
                     <tr>
                         <td><label for="NoticeTitle">Notice Title :</label></td>
                         <td>
-                            <input type="text" id="NoticeTitle" name="NoticeTitle" placeholder="Enter Notice Title" value="<?php echo htmlspecialchars($NoticeTitle); ?>">
+                            <input type="text" id="NoticeTitle" name="NoticeTitle" placeholder="Enter Notice Title" value="<?php echo htmlspecialchars($NoticeTitle); ?>" oninput="checkNotice()">
                             <p class="error" id="NoticeTitleError"><?php echo $NoticeTitleError; ?></p>
                         </td>
                     </tr>

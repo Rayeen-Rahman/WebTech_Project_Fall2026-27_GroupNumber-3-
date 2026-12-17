@@ -144,5 +144,43 @@ class Database{
         $stmt->close();
         return $success;
     }
+
+    // Check if a notice with the same title already exists
+    public function noticeTitleExist($noticeTitle)
+    {
+        $sql = "SELECT id FROM notices WHERE notice_title = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $noticeTitle);
+        $stmt->execute();
+        $stmt->store_result();
+        $exist = $stmt->num_rows > 0;
+        $stmt->close();
+        return $exist;
+    }
+
+    // Save a new notice linked to the logged-in admin via foreign key
+    public function createNotice($adminIdStr, $noticeTitle, $targetAudience, $priority, $publishDate, $expiryDate, $noticeMessage)
+    {
+        $sqlAdmin = "SELECT id FROM admins WHERE admin_id = ?";
+        $stmtAdmin = $this->conn->prepare($sqlAdmin);
+        $stmtAdmin->bind_param("s", $adminIdStr);
+        $stmtAdmin->execute();
+        $result = $stmtAdmin->get_result();
+        $adminRow = $result->fetch_assoc();
+        $stmtAdmin->close();
+
+        if(!$adminRow)
+        {
+            return false;
+        }
+
+        $adminDbId = (int)$adminRow["id"];
+        $sql = "INSERT INTO notices (admin_id, notice_title, target_audience, priority, publish_date, expiry_date, notice_message) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("issssss", $adminDbId, $noticeTitle, $targetAudience, $priority, $publishDate, $expiryDate, $noticeMessage);
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
+    }
 }
 ?>

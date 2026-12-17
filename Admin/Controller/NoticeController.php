@@ -110,6 +110,22 @@ if(isset($_COOKIE["last_notice_audience"]))
     $TargetAudience = $_COOKIE["last_notice_audience"];
 }
 
+if(isset($_POST["checkNotice"]))
+{
+    $NoticeTitle = trim($_POST["NoticeTitle"] ?? "");
+    $NoticeTitleError = validateNoticeTitle($NoticeTitle);
+    if($NoticeTitleError == "")
+    {
+        $db = new Database();
+        if($db->noticeTitleExist($NoticeTitle))
+        {
+            $NoticeTitleError = "Notice Title Already Exists";
+        }
+    }
+    echo $NoticeTitleError == "" ? "<span class='success'>Notice Title Available</span>" : $NoticeTitleError;
+    exit();
+}
+
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
     $NoticeTitle = trim($_POST["NoticeTitle"] ?? "");
@@ -128,9 +144,22 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 
     if($NoticeTitleError == "" && $TargetAudienceError == "" && $PriorityError == "" && $PublishDateError == "" && $ExpiryDateError == "" && $NoticeMessageError == "")
     {
-        $_SESSION["last_notice_title"] = $NoticeTitle;
-        setcookie("last_notice_audience", $TargetAudience, time() + 86400, "/");
-        $Message = "Notice form validated successfully!";
+        $db = new Database();
+        if($db->noticeTitleExist($NoticeTitle))
+        {
+            $NoticeTitleError = "Notice Title Already Exists";
+        }
+        else if($db->createNotice($_SESSION["admin_id"] ?? "", $NoticeTitle, $TargetAudience, $Priority, $PublishDate, $ExpiryDate, $NoticeMessage))
+        {
+            $_SESSION["last_notice_title"] = $NoticeTitle;
+            setcookie("last_notice_audience", $TargetAudience, time() + 86400, "/");
+            $Message = "Notice Published Successfully!";
+            $NoticeTitle = $Priority = $PublishDate = $ExpiryDate = $NoticeMessage = "";
+        }
+        else
+        {
+            $Message = "Failed to publish notice, please try again";
+        }
     }
 }
 ?>
