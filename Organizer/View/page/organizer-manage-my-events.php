@@ -1,3 +1,6 @@
+<?php
+include "../../Controller/organizer-manage-my-events-controller.php";
+?>
 <!doctype html>
 <html lang="en">
   <head>
