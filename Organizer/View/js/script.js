@@ -34,7 +34,6 @@ var loginForm = document.getElementById("LoginForm");
 
 if (loginForm !== null) {
   loginForm.addEventListener("submit", function (event) {
-    event.preventDefault();
     clearFormMessages(loginForm);
 
     var organizerID = document.getElementById("OrganizerID").value.trim();
@@ -70,10 +69,9 @@ if (loginForm !== null) {
       valid = false;
     }
 
-    // Final result
-    if (valid == true) {
-      document.getElementById("ResultText").innerHTML =
-        "All information is valid! Login form completed. (Demo only)";
+    // Stop submission only if information is invalid
+    if (valid == false) {
+      event.preventDefault();
     }
   });
 
@@ -89,7 +87,6 @@ var registerForm = document.getElementById("RegisterForm");
 
 if (registerForm !== null) {
   registerForm.addEventListener("submit", function (event) {
-    event.preventDefault();
     clearFormMessages(registerForm);
 
     var clubName = document.getElementById("ClubName").value.trim();
@@ -152,11 +149,8 @@ if (registerForm !== null) {
     if (phone == "") {
       showError("PhoneError", "Phone number is required.");
       valid = false;
-    } else if (!/^01[3-9][0-9]{8}$/.test(phone)) {
-      showError(
-        "PhoneError",
-        "Enter a valid 11-digit Bangladesh mobile number.",
-      );
+    } else if (!/^(?:\+88|88)?01[3-9][0-9]{8}$/.test(phone)) {
+      showError("PhoneError", "Enter a valid Bangladesh mobile number.");
       valid = false;
     }
 
@@ -181,10 +175,9 @@ if (registerForm !== null) {
       valid = false;
     }
 
-    // Final result
-    if (valid == true) {
-      document.getElementById("ResultText").innerHTML =
-        "All information is valid! Registration form completed. (Demo only)";
+    // Stop submission only if information is invalid
+    if (valid == false) {
+      event.preventDefault();
     }
   });
 
@@ -292,7 +285,7 @@ if (eventForm !== null) {
     // Final result
     if (valid == true) {
       document.getElementById("eventResult").innerHTML =
-        "All information is valid! Event form completed. (Demo only)";
+        "All information is valid! Event form completed.";
     }
   });
 
@@ -390,7 +383,7 @@ if (manageForm !== null) {
     // Final result
     if (valid == true) {
       document.getElementById("manageResult").innerHTML =
-        "All information is valid! Form completed. (Demo only)";
+        "All information is valid! Form completed.";
     }
   });
 
@@ -436,7 +429,7 @@ if (viewRegistrationForm !== null) {
     // Final result
     if (valid == true) {
       document.getElementById("registrationResult").innerHTML =
-        "All information is valid! Form completed. (Demo only)";
+        "All information is valid! Form completed.";
     }
   });
 
@@ -499,7 +492,7 @@ if (cancelForm !== null) {
     // Final result
     if (valid == true) {
       document.getElementById("cancelResult").innerHTML =
-        "All information is valid! Cancellation form completed. (Demo only)";
+        "All information is valid! Cancellation form completed.";
     }
   });
 
