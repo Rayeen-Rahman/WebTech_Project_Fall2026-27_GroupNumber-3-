@@ -99,3 +99,26 @@ function clearAllErrors()
 
     document.getElementById("Reason").disabled = false;
 }
+
+// ---------- AJAX Check Event ID ----------
+
+function checkEventID()
+{
+    let eventId = document.getElementById("EventID").value;
+    let response = document.getElementById("EventIDError");
+    let xhttp = new XMLHttpRequest();
+    xhttp.onreadystatechange = function()
+    {
+        if (this.readyState == 4 && this.status == 200)
+        {
+            response.innerHTML = this.responseText;
+        }
+        else if (this.readyState == 4)
+        {
+            response.innerHTML = "Error" + this.responseText;
+        }
+    };
+    xhttp.open("POST", "../../Controller/ReviewEventController.php", true);
+    xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    xhttp.send("checkEventID=1&EventID=" + encodeURIComponent(eventId));
+}

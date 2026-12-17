@@ -37,7 +37,7 @@ include "../../Controller/ReviewEventController.php";
                     <tr>
                         <td><label for="EventID">Event ID :</label></td>
                         <td>
-                            <input type="text" id="EventID" name="EventID" placeholder="Example: EVT-1234" value="<?php echo htmlspecialchars($EventID); ?>">
+                            <input type="text" id="EventID" name="EventID" placeholder="Example: EVT-1234" value="<?php echo htmlspecialchars($EventID); ?>" oninput="checkEventID()">
                             <p class="error" id="EventIDError"><?php echo $EventIDError; ?></p>
                         </td>
                     </tr>
@@ -88,6 +88,32 @@ include "../../Controller/ReviewEventController.php";
             <input type="reset" id="reset" value="Reset">
 
         </form>
+
+        <?php if(!empty($Reviews)): ?>
+        <fieldset style="max-width: 900px; margin: 20px auto;">
+            <legend>Reviewed Events (Organizer Info via Foreign Key)</legend>
+            <table>
+                <tr>
+                    <th>Event ID</th>
+                    <th>Event Title</th>
+                    <th>Organizer Email</th>
+                    <th>Club Name</th>
+                    <th>Decision</th>
+                    <th>Reason</th>
+                </tr>
+                <?php foreach($Reviews as $rev): ?>
+                <tr>
+                    <td><?php echo htmlspecialchars($rev["event_code"]); ?></td>
+                    <td><?php echo htmlspecialchars($rev["event_title"]); ?></td>
+                    <td><?php echo htmlspecialchars($rev["organizer_email"]); ?></td>
+                    <td><?php echo htmlspecialchars($rev["club_name"]); ?></td>
+                    <td><?php echo htmlspecialchars($rev["decision"]); ?></td>
+                    <td><?php echo htmlspecialchars($rev["reason"] ?? ""); ?></td>
+                </tr>
+                <?php endforeach; ?>
+            </table>
+        </fieldset>
+        <?php endif; ?>
 
         <footer>
             <p>Campus Event Board | Admin Portal</p>

@@ -89,6 +89,24 @@ if(isset($_COOKIE["last_review_decision"]))
     $Decision = $_COOKIE["last_review_decision"];
 }
 
+if(isset($_POST["checkEventID"]))
+{
+    $EventID = trim($_POST["EventID"] ?? "");
+    $EventIDError = validateEventID($EventID);
+    if($EventIDError == "")
+    {
+        $db = new Database();
+        if($db->reviewExist($EventID))
+        {
+            $EventIDError = "Event Already Reviewed";
+        }
+    }
+    echo $EventIDError == "" ? "<span class='success'>Event ID Ready for Review</span>" : $EventIDError;
+    exit();
+}
+
+$db = new Database();
+
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
     $EventID = trim($_POST["EventID"] ?? "");
@@ -105,9 +123,27 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 
     if($EventIDError == "" && $EventTitleError == "" && $OrganizerEmailError == "" && $DecisionError == "" && $ReasonError == "")
     {
-        $_SESSION["last_reviewed_event"] = $EventID;
-        setcookie("last_review_decision", $Decision, time() + 86400, "/");
-        $Message = "Event review validated successfully!";
+        if($db->reviewExist($EventID))
+        {
+            $EventIDError = "Event Already Reviewed";
+        }
+        else if(!$db->organizerEmailExist($OrganizerEmail))
+        {
+            $OrganizerEmailError = "Organizer Email not found in organizers table";
+        }
+        else if($db->createEventReview($_SESSION["admin_id"] ?? "", $OrganizerEmail, $EventID, $EventTitle, $Decision, $Reason))
+        {
+            $_SESSION["last_reviewed_event"] = $EventID;
+            setcookie("last_review_decision", $Decision, time() + 86400, "/");
+            $Message = "Event Review Saved Successfully!";
+            $EventID = $EventTitle = $OrganizerEmail = $Reason = "";
+        }
+        else
+        {
+            $Message = "Failed to save event review, please try again";
+        }
     }
 }
+
+$Reviews = $db->getEventReviews();
 ?>

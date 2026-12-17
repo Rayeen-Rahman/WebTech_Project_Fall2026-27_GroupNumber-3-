@@ -182,5 +182,78 @@ class Database{
         $stmt->close();
         return $success;
     }
+
+    // Check if an event code has already been reviewed
+    public function reviewExist($eventCode)
+    {
+        $sql = "SELECT id FROM event_reviews WHERE event_code = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $eventCode);
+        $stmt->execute();
+        $stmt->store_result();
+        $exist = $stmt->num_rows > 0;
+        $stmt->close();
+        return $exist;
+    }
+
+    // Check if an organizer exists by email
+    public function organizerEmailExist($organizerEmail)
+    {
+        $sql = "SELECT id FROM organizers WHERE email = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $organizerEmail);
+        $stmt->execute();
+        $stmt->store_result();
+        $exist = $stmt->num_rows > 0;
+        $stmt->close();
+        return $exist;
+    }
+
+    // Save an event review linked to both admins(id) and organizers(id) via foreign keys
+    public function createEventReview($adminIdStr, $organizerEmail, $eventCode, $eventTitle, $decision, $reason)
+    {
+        $sqlAdmin = "SELECT id FROM admins WHERE admin_id = ?";
+        $stmtAdmin = $this->conn->prepare($sqlAdmin);
+        $stmtAdmin->bind_param("s", $adminIdStr);
+        $stmtAdmin->execute();
+        $adminRow = $stmtAdmin->get_result()->fetch_assoc();
+        $stmtAdmin->close();
+
+        $sqlOrg = "SELECT id FROM organizers WHERE email = ?";
+        $stmtOrg = $this->conn->prepare($sqlOrg);
+        $stmtOrg->bind_param("s", $organizerEmail);
+        $stmtOrg->execute();
+        $orgRow = $stmtOrg->get_result()->fetch_assoc();
+        $stmtOrg->close();
+
+        if(!$adminRow || !$orgRow)
+        {
+            return false;
+        }
+
+        $adminDbId = (int)$adminRow["id"];
+        $organizerDbId = (int)$orgRow["id"];
+        $sql = "INSERT INTO event_reviews (admin_id, organizer_id, event_code, event_title, decision, reason) VALUES (?, ?, ?, ?, ?, ?)";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("iissss", $adminDbId, $organizerDbId, $eventCode, $eventTitle, $decision, $reason);
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
+    }
+
+    // Fetch reviewed events along with organizer email and club name via foreign key JOIN
+    public function getEventReviews()
+    {
+        $sql = "SELECT er.event_code, er.event_title, o.email AS organizer_email, o.club_name, er.decision, er.reason
+                FROM event_reviews er
+                JOIN organizers o ON er.organizer_id = o.id
+                ORDER BY er.id DESC";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $reviews = $result->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
+        return $reviews;
+    }
 }
 ?>
