@@ -118,6 +118,22 @@ if(isset($_COOKIE["last_event_category"]))
     $Category = $_COOKIE["last_event_category"];
 }
 
+if(isset($_POST["checkEvent"]))
+{
+    $EventTitle = trim($_POST["EventTitle"] ?? "");
+    $EventTitleError = validateEventTitle($EventTitle);
+    if($EventTitleError == "")
+    {
+        $db = new Database();
+        if($db->eventTitleExist($EventTitle))
+        {
+            $EventTitleError = "Event Title Already Exists";
+        }
+    }
+    echo $EventTitleError == "" ? "<span class='success'>Event Title Available</span>" : $EventTitleError;
+    exit();
+}
+
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
     $EventTitle = trim($_POST["EventTitle"] ?? "");
@@ -141,6 +157,22 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         $_SESSION["last_added_event"] = $EventTitle;
         setcookie("last_event_category", $Category, time() + 86400, "/");
         $Message = "Event form validated successfully!";
+        $db = new Database();
+        if($db->eventTitleExist($EventTitle))
+        {
+            $EventTitleError = "Event Title Already Exists";
+        }
+        else if($db->createEvent($_SESSION["admin_id"] ?? "", $EventTitle, $EventDate, $EventTime, $Venue, $Category, (int)$AvailableSeats, $Description))
+        {
+            $_SESSION["last_added_event"] = $EventTitle;
+            setcookie("last_event_category", $Category, time() + 86400, "/");
+            $Message = "Event Added Successfully!";
+            $EventTitle = $EventDate = $EventTime = $Venue = $AvailableSeats = $Description = "";
+        }
+        else
+        {
+            $Message = "Failed to add event, please try again";
+        }
     }
 }
 ?>

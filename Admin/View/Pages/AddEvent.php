@@ -38,6 +38,7 @@ include "../../Controller/AddEventController.php";
                         <td><label for="EventTitle">Event Title :</label></td>
                         <td>
                             <input type="text" id="EventTitle" name="EventTitle" placeholder="Enter Event Title" value="<?php echo htmlspecialchars($EventTitle); ?>">
+                            <input type="text" id="EventTitle" name="EventTitle" placeholder="Enter Event Title" value="<?php echo htmlspecialchars($EventTitle); ?>" oninput="checkEvent()">
                             <p class="error" id="EventTitleError"><?php echo $EventTitleError; ?></p>
                         </td>
                     </tr>

@@ -67,5 +67,43 @@ class Database{
         }
         return null;
     }
+
+    // Check if an event with the same title already exists
+    public function eventTitleExist($eventTitle)
+    {
+        $sql = "SELECT id FROM events WHERE event_title = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $eventTitle);
+        $stmt->execute();
+        $stmt->store_result();
+        $exist = $stmt->num_rows > 0;
+        $stmt->close();
+        return $exist;
+    }
+
+    // Save a new event linked to the logged-in admin via foreign key
+    public function createEvent($adminIdStr, $eventTitle, $eventDate, $eventTime, $venue, $category, $availableSeats, $description)
+    {
+        $sqlAdmin = "SELECT id FROM admins WHERE admin_id = ?";
+        $stmtAdmin = $this->conn->prepare($sqlAdmin);
+        $stmtAdmin->bind_param("s", $adminIdStr);
+        $stmtAdmin->execute();
+        $result = $stmtAdmin->get_result();
+        $adminRow = $result->fetch_assoc();
+        $stmtAdmin->close();
+
+        if(!$adminRow)
+        {
+            return false;
+        }
+
+        $adminDbId = (int)$adminRow["id"];
+        $sql = "INSERT INTO events (admin_id, event_title, event_date, event_time, venue, category, available_seats, description) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("isssssis", $adminDbId, $eventTitle, $eventDate, $eventTime, $venue, $category, $availableSeats, $description);
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
+    }
 }
 ?>
