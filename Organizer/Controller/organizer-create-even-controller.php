@@ -1,4 +1,5 @@
 <?php
+session_start();
 function validateEventTitle($eventTitle)
 {
     if ($eventTitle == "") {
@@ -83,6 +84,14 @@ $eventTitle = $eventDate = $eventTime = $venue = $category = $seats = $descripti
 
 $titleError = $dateError = $timeError = $venueError = $categoryError = $seatsError = $descriptionError = "";
 $eventResult = "";
+$Remember = false;
+
+
+// Check if remember cookie is set
+if (isset($_COOKIE["remember_event"])) {
+    $eventTitle = $_COOKIE["remember_event"];
+    $Remember = true;
+}
 
 // POST Method
 if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
@@ -93,6 +102,7 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
     $category = trim($_POST["category"] ?? "");
     $seats = trim($_POST["seats"] ?? "");
     $description = trim($_POST["description"] ?? "");
+    $Remember = isset($_POST["remember"]);
 
     $titleError = validateEventTitle($eventTitle);
     $dateError = validateEventDate($eventDate);
@@ -111,7 +121,15 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
         $seatsError == "" &&
         $descriptionError == ""
     ) {
+        $_SESSION["event_created"] = true;
+        $_SESSION["event_title"] = $eventTitle;
         $eventResult = "All information is valid! Event form completed.";
+
+        if ($Remember) {
+            setcookie("remember_event", $eventTitle, time() + 86400, "/");
+        } else {
+            setcookie("remember_event", "", time() - 86400, "/");
+        }
     }
 }
 ?>
