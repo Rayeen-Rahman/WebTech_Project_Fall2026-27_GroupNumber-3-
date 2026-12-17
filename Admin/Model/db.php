@@ -105,5 +105,44 @@ class Database{
         $stmt->close();
         return $success;
     }
+
+    // Check if a user already exists with the same User ID, username, or email
+    public function userExist($userId, $username, $email)
+    {
+        $sql = "SELECT id FROM users WHERE user_id = ? OR username = ? OR email = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("sss", $userId, $username, $email);
+        $stmt->execute();
+        $stmt->store_result();
+        $exist = $stmt->num_rows > 0;
+        $stmt->close();
+        return $exist;
+    }
+
+    // Save a new user linked to the logged-in admin via foreign key
+    public function createUser($adminIdStr, $fullName, $userId, $email, $phone, $userType, $username, $password)
+    {
+        $sqlAdmin = "SELECT id FROM admins WHERE admin_id = ?";
+        $stmtAdmin = $this->conn->prepare($sqlAdmin);
+        $stmtAdmin->bind_param("s", $adminIdStr);
+        $stmtAdmin->execute();
+        $result = $stmtAdmin->get_result();
+        $adminRow = $result->fetch_assoc();
+        $stmtAdmin->close();
+
+        if(!$adminRow)
+        {
+            return false;
+        }
+
+        $adminDbId = (int)$adminRow["id"];
+        $hashpassword = password_hash($password, PASSWORD_DEFAULT);
+        $sql = "INSERT INTO users (added_by, full_name, user_id, email, phone, user_type, username, password) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("isssssss", $adminDbId, $fullName, $userId, $email, $phone, $userType, $username, $hashpassword);
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
+    }
 }
 ?>

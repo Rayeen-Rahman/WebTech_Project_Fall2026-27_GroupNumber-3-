@@ -129,6 +129,22 @@ if(isset($_COOKIE["last_user_type"]))
     $UserType = $_COOKIE["last_user_type"];
 }
 
+if(isset($_POST["checkUser"]))
+{
+    $Username = trim($_POST["Username"] ?? "");
+    $UsernameError = validateUsername($Username);
+    if($UsernameError == "")
+    {
+        $db = new Database();
+        if($db->userExist("", $Username, ""))
+        {
+            $UsernameError = "Username Already Exists";
+        }
+    }
+    echo $UsernameError == "" ? "<span class='success'>Username Available</span>" : $UsernameError;
+    exit();
+}
+
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
     $FullName = trim($_POST["FullName"] ?? "");
@@ -151,9 +167,22 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 
     if($FullNameError == "" && $UserIDError == "" && $EmailError == "" && $PhoneError == "" && $UserTypeError == "" && $UsernameError == "" && $PasswordError == "" && $ConfirmPasswordError == "")
     {
-        $_SESSION["last_added_user"] = $Username;
-        setcookie("last_user_type", $UserType, time() + 86400, "/");
-        $Message = "User form validated successfully!";
+        $db = new Database();
+        if($db->userExist($UserID, $Username, $Email))
+        {
+            $UsernameError = "User ID, Username, or Email Already Exists";
+        }
+        else if($db->createUser($_SESSION["admin_id"] ?? "", $FullName, $UserID, $Email, $Phone, $UserType, $Username, $Password))
+        {
+            $_SESSION["last_added_user"] = $Username;
+            setcookie("last_user_type", $UserType, time() + 86400, "/");
+            $Message = "User Added Successfully!";
+            $FullName = $UserID = $Email = $Phone = $Username = "";
+        }
+        else
+        {
+            $Message = "Failed to add user, please try again";
+        }
     }
 }
 ?>
