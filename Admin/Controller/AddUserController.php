@@ -3,6 +3,14 @@ require_once __DIR__ . "/../Model/db.php";
 
 session_start();
 
+if(!isset($_SESSION["loged_in"]) || $_SESSION["loged_in"] !== true)
+{
+    header("Location: Login.php");
+    exit();
+}
+
+$LoggedInAdmin = $_SESSION["username"] ?? ($_SESSION["admin_id"] ?? "Admin");
+
 function validateFullName($FullName)
 {
     if($FullName == "")
@@ -116,6 +124,11 @@ $FullName = $UserID = $Email = $Phone = $UserType = $Username = "";
 $FullNameError = $UserIDError = $EmailError = $PhoneError = $UserTypeError = $UsernameError = $PasswordError = $ConfirmPasswordError = "";
 $Message = "";
 
+if(isset($_COOKIE["last_user_type"]))
+{
+    $UserType = $_COOKIE["last_user_type"];
+}
+
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
     $FullName = trim($_POST["FullName"] ?? "");
@@ -138,6 +151,8 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 
     if($FullNameError == "" && $UserIDError == "" && $EmailError == "" && $PhoneError == "" && $UserTypeError == "" && $UsernameError == "" && $PasswordError == "" && $ConfirmPasswordError == "")
     {
+        $_SESSION["last_added_user"] = $Username;
+        setcookie("last_user_type", $UserType, time() + 86400, "/");
         $Message = "User form validated successfully!";
     }
 }

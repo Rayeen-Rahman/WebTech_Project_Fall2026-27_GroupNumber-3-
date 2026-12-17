@@ -27,6 +27,7 @@ include "../../Controller/AddUserController.php";
         </nav>
 
         <h2>Add User</h2>
+        <p style="text-align: center;">Logged in as: <strong><?php echo htmlspecialchars($LoggedInAdmin); ?></strong></p>
 
         <form class="add-user-form" method="post" action="" onsubmit="return validateUser()" onreset="clearAllErrors()">
 
