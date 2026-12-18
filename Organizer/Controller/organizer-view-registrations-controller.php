@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . "/../Model/db.php";
+
 session_start();
 
 function validateEventID($eventID)
@@ -39,6 +41,7 @@ function validateRegistrationDate($registrationDate)
 $eventID = $eventTitle = $registrationDate = "";
 $idError = $titleError = $dateError = "";
 $registrationResult = "";
+$registrations = [];
 
 // Read Cookie
 if (isset($_COOKIE["last_viewed_registration_event"])) {
@@ -56,12 +59,26 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
     $dateError = validateRegistrationDate($registrationDate);
 
     if ($idError == "" && $titleError == "" && $dateError == "") {
-        $_SESSION["viewed_event_id"] = $eventID;
-        $_SESSION["viewed_event_title"] = $eventTitle;
-        $_SESSION["viewed_registration_date"] = $registrationDate;
-        setcookie("last_viewed_registration_event", $eventID, time() + 86400, "/");
+        $db = new Database();
 
-        $registrationResult = "Validation passed! Ready to view registrations.";
+        if (!$db->eventExistsById($eventID)) {
+            $idError = "Event ID not found.";
+        } else {
+            $_SESSION["viewed_event_id"] = $eventID;
+            $_SESSION["viewed_event_title"] = $eventTitle;
+            $_SESSION["viewed_registration_date"] = $registrationDate;
+            setcookie("last_viewed_registration_event", $eventID, time() + 86400, "/");
+
+            $rows = $db->getEventRegistrations($eventID, $registrationDate);
+            if ($rows === null) {
+                $registrationResult = "Database connected, but 'registrations' table was not found.";
+            } elseif (count($rows) > 0) {
+                $registrations = $rows;
+                $registrationResult = "Found " . count($registrations) . " registration(s).";
+            } else {
+                $registrationResult = "No registrations found for this event and date.";
+            }
+        }
     }
 }
 ?>

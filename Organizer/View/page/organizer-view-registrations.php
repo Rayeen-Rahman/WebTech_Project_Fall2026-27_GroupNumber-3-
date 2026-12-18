@@ -93,6 +93,29 @@ include "../../Controller/organizer-view-registrations-controller.php";
 
         <p id="registrationResult"><?php echo htmlspecialchars($registrationResult ?? ''); ?></p>
       </form>
+
+      <?php if (!empty($registrations)): ?>
+        <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; margin-top: 16px; border-collapse: collapse;">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Student Name</th>
+              <th>Student Email</th>
+              <th>Registration Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php foreach ($registrations as $reg): ?>
+              <tr>
+                <td><?php echo htmlspecialchars($reg["id"]); ?></td>
+                <td><?php echo htmlspecialchars($reg["student_name"]); ?></td>
+                <td><?php echo htmlspecialchars($reg["student_email"]); ?></td>
+                <td><?php echo htmlspecialchars($reg["registration_date"]); ?></td>
+              </tr>
+            <?php endforeach; ?>
+          </tbody>
+        </table>
+      <?php endif; ?>
     </main>
 
     <!-- Footer -->
