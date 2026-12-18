@@ -1,4 +1,6 @@
 <?php
+session_start();
+
 function validateEventID($eventID)
 {
     if ($eventID == "") {
@@ -38,6 +40,11 @@ $eventID = $eventTitle = $registrationDate = "";
 $idError = $titleError = $dateError = "";
 $registrationResult = "";
 
+// Read Cookie
+if (isset($_COOKIE["last_viewed_registration_event"])) {
+    $eventID = $_COOKIE["last_viewed_registration_event"];
+}
+
 // POST Method
 if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
     $eventID = trim($_POST["eventID"] ?? "");
@@ -49,6 +56,11 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
     $dateError = validateRegistrationDate($registrationDate);
 
     if ($idError == "" && $titleError == "" && $dateError == "") {
+        $_SESSION["viewed_event_id"] = $eventID;
+        $_SESSION["viewed_event_title"] = $eventTitle;
+        $_SESSION["viewed_registration_date"] = $registrationDate;
+        setcookie("last_viewed_registration_event", $eventID, time() + 86400, "/");
+
         $registrationResult = "Validation passed! Ready to view registrations.";
     }
 }
