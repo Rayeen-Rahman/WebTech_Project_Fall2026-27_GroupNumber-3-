@@ -115,8 +115,12 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
             {
                 setcookie("remember_organizer", "", time() - 86400, "/");
             }
+            header("Location: organizer-create-events.php");
+            exit();
 
             $ResultText = "Login Successful!";
+
+           
         }
         else
         {
