@@ -31,7 +31,7 @@ include "../../Controller/organizer-manage-my-events-controller.php";
       <a href="organizer-registration.php">Registration</a>
       <a href="organizer-create-events.php">Create Event</a>
       <a href="organizer-manage-my-events.php">Manage Events</a>
-      <a href="view-registrations.html">Registrations</a>
+      <a href="organizer-view-registrations.php">Registrations</a>
       <a href="cancel-event.html">Cancel Event</a>
     </nav>
 

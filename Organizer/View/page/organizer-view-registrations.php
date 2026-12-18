@@ -1,3 +1,6 @@
+<?php
+include "../../Controller/organizer-view-registrations-controller.php";
+?>
 <!doctype html>
 <html lang="en">
   <head>
