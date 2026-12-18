@@ -138,6 +138,9 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
             } else {
                 setcookie("remember_event", "", time() - 86400, "/");
             }
+
+            header("Location: organizer-manage-my-events.php");
+            exit();
         } else {
             $eventResult = "Event creation failed, try again.";
         }
