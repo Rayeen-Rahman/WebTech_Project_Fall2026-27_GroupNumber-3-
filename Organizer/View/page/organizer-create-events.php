@@ -1,5 +1,5 @@
 <?php
-include "../../Controller/organizer-create-even-controller.php";
+include "../../Controller/organizer-create-events-controller.php";
 ?>
 <!doctype html>
 <html lang="en">

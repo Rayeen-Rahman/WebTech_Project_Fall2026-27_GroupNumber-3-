@@ -29,7 +29,7 @@ include "../../Controller/organizer-manage-my-events-controller.php";
     <nav class="manage-nav">
       <a href="organizer-login.php">Login</a>
       <a href="organizer-registration.php">Registration</a>
-      <a href="organizer-create-even.php">Create Event</a>
+      <a href="organizer-create-events.php">Create Event</a>
       <a href="organizer-manage-my-events.php">Manage Events</a>
       <a href="view-registrations.html">Registrations</a>
       <a href="cancel-event.html">Cancel Event</a>
