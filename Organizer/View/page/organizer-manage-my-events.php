@@ -149,5 +149,20 @@ include "../../Controller/organizer-manage-my-events-controller.php";
     <footer class="manage-footer">
       <p>Campus Event Board | Organizer Panel</p>
     </footer>
+
+    <script>
+      document.getElementById("ManageEventForm").addEventListener("reset", function (e) {
+        e.preventDefault();
+        this.querySelectorAll("input:not([type='submit']):not([type='reset']), textarea").forEach(function (el) {
+          el.value = "";
+        });
+        this.querySelectorAll("select").forEach(function (el) {
+          el.selectedIndex = 0;
+        });
+        this.querySelectorAll(".manage-error, #manageResult").forEach(function (el) {
+          el.textContent = "";
+        });
+      });
+    </script>
   </body>
 </html>

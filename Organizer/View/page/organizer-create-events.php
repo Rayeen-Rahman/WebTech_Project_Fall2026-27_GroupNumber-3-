@@ -132,5 +132,20 @@ include "../../Controller/organizer-create-events-controller.php";
     <footer class="event-footer">
       <p>Campus Event Board | Organizer Panel</p>
     </footer>
+
+    <script>
+      document.getElementById("EventForm").addEventListener("reset", function (e) {
+        e.preventDefault();
+        this.querySelectorAll("input:not([type='submit']):not([type='reset']), textarea").forEach(function (el) {
+          el.value = "";
+        });
+        this.querySelectorAll("select").forEach(function (el) {
+          el.selectedIndex = 0;
+        });
+        this.querySelectorAll(".event-error, #eventResult").forEach(function (el) {
+          el.textContent = "";
+        });
+      });
+    </script>
   </body>
 </html>
