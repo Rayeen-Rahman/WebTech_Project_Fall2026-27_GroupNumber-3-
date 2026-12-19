@@ -130,20 +130,24 @@ class Database
     public function getEventRegistrations($eventID, $registrationDate)
     {
         $sql = "SELECT id, student_name, student_email, registration_date FROM registrations WHERE event_id = ? AND registration_date = ?";
-        $stmt = $this->conn->prepare($sql);
-        if (!$stmt) {
+        try {
+            $stmt = $this->conn->prepare($sql);
+            if (!$stmt) {
+                return null;
+            }
+            $idInt = (int)$eventID;
+            $stmt->bind_param("is", $idInt, $registrationDate);
+            $stmt->execute();
+            $result = $stmt->get_result();
+            $rows = [];
+            while ($row = $result->fetch_assoc()) {
+                $rows[] = $row;
+            }
+            $stmt->close();
+            return $rows;
+        } catch (mysqli_sql_exception $e) {
             return null;
         }
-        $idInt = (int)$eventID;
-        $stmt->bind_param("is", $idInt, $registrationDate);
-        $stmt->execute();
-        $result = $stmt->get_result();
-        $rows = [];
-        while ($row = $result->fetch_assoc()) {
-            $rows[] = $row;
-        }
-        $stmt->close();
-        return $rows;
     }
 }
 ?>
