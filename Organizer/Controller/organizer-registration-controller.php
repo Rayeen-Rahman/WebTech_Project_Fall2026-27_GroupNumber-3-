@@ -124,6 +124,57 @@ $PasswordError = $ConfirmPasswordError = "";
 $ResultText = "";
 
 
+// AJAX Check Organizer ID
+if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["checkOrganizer"])) {
+    $OrganizerID = trim($_POST["OrganizerID"] ?? "");
+    $idErr = validateOrganizerID($OrganizerID);
+    if ($idErr !== "") {
+        echo $idErr;
+        exit();
+    }
+    $db = new Database();
+    if ($db->organizerExist($OrganizerID, "")) {
+        echo "Organizer ID already exists";
+    } else {
+        echo "Organizer ID available";
+    }
+    exit();
+}
+
+// AJAX Check Email
+if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["checkEmail"])) {
+    $Email = trim($_POST["Email"] ?? "");
+    $emailErr = validateEmail($Email);
+    if ($emailErr !== "") {
+        echo $emailErr;
+        exit();
+    }
+    $db = new Database();
+    if ($db->organizerExist("", $Email)) {
+        echo "Email already exists";
+    } else {
+        echo "Email available";
+    }
+    exit();
+}
+
+// AJAX Check Phone
+if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["checkPhone"])) {
+    $Phone = trim($_POST["Phone"] ?? "");
+    $phoneErr = validatePhone($Phone);
+    if ($phoneErr !== "") {
+        echo $phoneErr;
+        exit();
+    }
+    $db = new Database();
+    if ($db->phoneExist($Phone)) {
+        echo "Phone number already exists";
+    } else {
+        echo "Phone number available";
+    }
+    exit();
+}
+
 // POST Method
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
@@ -155,6 +206,10 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         if($db->organizerExist($OrganizerID, $Email))
         {
             $OrganizerIDError = "Organizer ID or Email Already Exists";
+        }
+        else if($db->phoneExist($Phone))
+        {
+            $PhoneError = "Phone Number Already Exists";
         }
         else if($db->createOrganizer($ClubName, $OrganizerID, $Department, $ContactName, $Email, $Phone, $Password))
         {

@@ -38,6 +38,18 @@ class Database
         return $exist;
     }
 
+    public function phoneExist($Phone)
+    {
+        $sql = "SELECT id FROM organizers WHERE phone = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $Phone);
+        $stmt->execute();
+        $stmt->store_result();
+        $exist = $stmt->num_rows > 0;
+        $stmt->close();
+        return $exist;
+    }
+
     public function createOrganizer($ClubName, $OrganizerID, $Department, $ContactName, $Email, $Phone, $Password)
     {
         $hashpassword = password_hash($Password, PASSWORD_DEFAULT);
@@ -73,6 +85,18 @@ class Database
         $sql = "SELECT id FROM events WHERE event_title = ? AND event_date = ? AND venue = ?";
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("sss", $eventTitle, $eventDate, $venue);
+        $stmt->execute();
+        $stmt->store_result();
+        $exist = $stmt->num_rows > 0;
+        $stmt->close();
+        return $exist;
+    }
+
+    public function eventTitleExist($eventTitle)
+    {
+        $sql = "SELECT id FROM events WHERE event_title = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $eventTitle);
         $stmt->execute();
         $stmt->store_result();
         $exist = $stmt->num_rows > 0;
