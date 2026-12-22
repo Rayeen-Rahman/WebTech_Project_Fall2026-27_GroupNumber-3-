@@ -110,8 +110,8 @@ include "../../Controller/organizer-view-registrations-controller.php";
             <?php foreach ($registrations as $reg): ?>
               <tr>
                 <td><?php echo htmlspecialchars($reg["id"]); ?></td>
-                <td><?php echo htmlspecialchars($reg["student_name"]); ?></td>
-                <td><?php echo htmlspecialchars($reg["student_email"]); ?></td>
+                <td><?php echo htmlspecialchars($reg["name"]); ?></td>
+                <td><?php echo htmlspecialchars($reg["email"]); ?></td>
                 <td><?php echo htmlspecialchars($reg["registration_date"]); ?></td>
               </tr>
             <?php endforeach; ?>

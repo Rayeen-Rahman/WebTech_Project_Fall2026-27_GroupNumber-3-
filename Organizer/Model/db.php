@@ -153,41 +153,28 @@ class Database
 
     public function getEventRegistrations($eventID, $registrationDate)
     {
-        $sql = "SELECT id, student_name, student_email, registration_date FROM registrations WHERE event_id = ? AND registration_date = ?";
-        try {
-            $stmt = $this->conn->prepare($sql);
-            if (!$stmt) {
-                return null;
-            }
-            $idInt = (int)$eventID;
-            $stmt->bind_param("is", $idInt, $registrationDate);
-            $stmt->execute();
-            $result = $stmt->get_result();
-            $rows = [];
-            while ($row = $result->fetch_assoc()) {
-                $rows[] = $row;
-            }
-            $stmt->close();
-            return $rows;
-        } catch (mysqli_sql_exception $e) {
-            return null;
+        $sql = "SELECT v.id, v.registration_date, s.student_id, s.name, s.email, s.phone, s.department FROM view_registrations v JOIN students s ON v.student_id = s.id WHERE v.event_id = ? AND v.registration_date = ?";
+        $stmt = $this->conn->prepare($sql);
+        $idInt = (int)$eventID;
+        $stmt->bind_param("is", $idInt, $registrationDate);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $rows = [];
+        while ($row = $result->fetch_assoc()) {
+            $rows[] = $row;
         }
+        $stmt->close();
+        return $rows;
     }
 
     public function cancelEvent($eventID, $eventTitle, $eventDate, $reason)
     {
-        try {
-            $logSql = "INSERT INTO cancelled_events (event_id, event_title, event_date, reason) VALUES (?, ?, ?, ?)";
-            $logStmt = $this->conn->prepare($logSql);
-            if ($logStmt) {
-                $idInt = (int)$eventID;
-                $logStmt->bind_param("isss", $idInt, $eventTitle, $eventDate, $reason);
-                $logStmt->execute();
-                $logStmt->close();
-            }
-        } catch (mysqli_sql_exception $e) {
-            // cancelled_events table is optional; proceed with deleting from events
-        }
+        $logSql = "INSERT INTO cancelled_events (event_id, event_title, event_date, reason) VALUES (?, ?, ?, ?)";
+        $logStmt = $this->conn->prepare($logSql);
+        $idInt = (int)$eventID;
+        $logStmt->bind_param("isss", $idInt, $eventTitle, $eventDate, $reason);
+        $logStmt->execute();
+        $logStmt->close();
 
         return $this->deleteEvent($eventID);
     }

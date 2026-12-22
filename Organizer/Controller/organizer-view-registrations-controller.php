@@ -71,7 +71,7 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
 
             $rows = $db->getEventRegistrations($eventID, $registrationDate);
             if ($rows === null) {
-                $registrationResult = "Database connected, but 'registrations' table was not found.";
+                $registrationResult = "Database connected, but 'view_registrations' table was not found.";
             } elseif (count($rows) > 0) {
                 $registrations = $rows;
                 $registrationResult = "Found " . count($registrations) . " registration(s).";
