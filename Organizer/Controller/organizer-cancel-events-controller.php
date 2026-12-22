@@ -1,4 +1,6 @@
 <?php
+session_start();
+
 function validateEventID($eventID)
 {
     if ($eventID == "") {
@@ -58,6 +60,11 @@ $confirmation = false;
 $idError = $titleError = $dateError = $reasonError = $confirmError = "";
 $cancelResult = "";
 
+// Read Cookie
+if (isset($_COOKIE["last_cancelled_event"])) {
+    $eventID = $_COOKIE["last_cancelled_event"];
+}
+
 // POST Method
 if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
     $eventID = trim($_POST["eventID"] ?? "");
@@ -79,6 +86,12 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
         $reasonError == "" &&
         $confirmError == ""
     ) {
+        $_SESSION["cancelled_event_id"] = $eventID;
+        $_SESSION["cancelled_event_title"] = $eventTitle;
+        $_SESSION["cancelled_event_date"] = $eventDate;
+        $_SESSION["cancellation_reason"] = $reason;
+        setcookie("last_cancelled_event", $eventID, time() + 86400, "/");
+
         $cancelResult = "Validation passed! Cancellation request is valid.";
     }
 }
