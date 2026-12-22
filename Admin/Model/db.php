@@ -71,7 +71,7 @@ class Database{
     // Check if an event with the same title already exists
     public function eventTitleExist($eventTitle)
     {
-        $sql = "SELECT id FROM events WHERE event_title = ?";
+        $sql = "SELECT id FROM admin_events WHERE event_title = ?";
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("s", $eventTitle);
         $stmt->execute();
@@ -98,7 +98,7 @@ class Database{
         }
 
         $adminDbId = (int)$adminRow["id"];
-        $sql = "INSERT INTO events (admin_id, event_title, event_date, event_time, venue, category, available_seats, description) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO admin_events (admin_id, event_title, event_date, event_time, venue, category, available_seats, description) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("isssssis", $adminDbId, $eventTitle, $eventDate, $eventTime, $venue, $category, $availableSeats, $description);
         $success = $stmt->execute();
