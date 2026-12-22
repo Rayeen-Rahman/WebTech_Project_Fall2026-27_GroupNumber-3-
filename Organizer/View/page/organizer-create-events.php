@@ -1,5 +1,5 @@
 <?php
-include "../../Controller/create-event-controller.php";
+include "../../Controller/organizer-create-events-controller.php";
 ?>
 <!doctype html>
 <html lang="en">
@@ -29,10 +29,10 @@ include "../../Controller/create-event-controller.php";
     <nav class="event-nav">
       <a href="organizer-login.php">Login</a>
       <a href="organizer-registration.php">Registration</a>
-      <a href="create-event.php">Create Event</a>
-      <a href="manage-my-events.html">Manage Events</a>
-      <a href="view-registrations.html">Registrations</a>
-      <a href="cancel-event.html">Cancel Event</a>
+      <a href="organizer-create-events.php">Create Event</a>
+      <a href="organizer-manage-my-events.php">Manage Events</a>
+      <a href="organizer-view-registrations.php">Registrations</a>
+      <a href="organizer-cancel-events.php">Cancel Event</a>
     </nav>
 
     <div class="event-container">
@@ -132,5 +132,20 @@ include "../../Controller/create-event-controller.php";
     <footer class="event-footer">
       <p>Campus Event Board | Organizer Panel</p>
     </footer>
+
+    <script>
+      document.getElementById("EventForm").addEventListener("reset", function (e) {
+        e.preventDefault();
+        this.querySelectorAll("input:not([type='submit']):not([type='reset']), textarea").forEach(function (el) {
+          el.value = "";
+        });
+        this.querySelectorAll("select").forEach(function (el) {
+          el.selectedIndex = 0;
+        });
+        this.querySelectorAll(".event-error, #eventResult").forEach(function (el) {
+          el.textContent = "";
+        });
+      });
+    </script>
   </body>
 </html>
