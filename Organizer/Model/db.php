@@ -149,5 +149,23 @@ class Database
             return null;
         }
     }
+
+    public function cancelEvent($eventID, $eventTitle, $eventDate, $reason)
+    {
+        try {
+            $logSql = "INSERT INTO cancelled_events (event_id, event_title, event_date, reason) VALUES (?, ?, ?, ?)";
+            $logStmt = $this->conn->prepare($logSql);
+            if ($logStmt) {
+                $idInt = (int)$eventID;
+                $logStmt->bind_param("isss", $idInt, $eventTitle, $eventDate, $reason);
+                $logStmt->execute();
+                $logStmt->close();
+            }
+        } catch (mysqli_sql_exception $e) {
+            // cancelled_events table is optional; proceed with deleting from events
+        }
+
+        return $this->deleteEvent($eventID);
+    }
 }
 ?>

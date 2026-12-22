@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . "/../Model/db.php";
+
 session_start();
 
 function validateEventID($eventID)
@@ -86,13 +88,23 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
         $reasonError == "" &&
         $confirmError == ""
     ) {
-        $_SESSION["cancelled_event_id"] = $eventID;
-        $_SESSION["cancelled_event_title"] = $eventTitle;
-        $_SESSION["cancelled_event_date"] = $eventDate;
-        $_SESSION["cancellation_reason"] = $reason;
-        setcookie("last_cancelled_event", $eventID, time() + 86400, "/");
+        $db = new Database();
 
-        $cancelResult = "Validation passed! Cancellation request is valid.";
+        if (!$db->eventExistsById($eventID)) {
+            $idError = "Event ID not found.";
+        } elseif ($db->cancelEvent($eventID, $eventTitle, $eventDate, $reason)) {
+            $_SESSION["cancelled_event_id"] = $eventID;
+            $_SESSION["cancelled_event_title"] = $eventTitle;
+            $_SESSION["cancelled_event_date"] = $eventDate;
+            $_SESSION["cancellation_reason"] = $reason;
+            setcookie("last_cancelled_event", $eventID, time() + 86400, "/");
+
+            $cancelResult = "Event cancelled successfully!";
+            $eventID = $eventTitle = $eventDate = $reason = "";
+            $confirmation = false;
+        } else {
+            $cancelResult = "Failed to cancel event, please try again.";
+        }
     }
 }
 ?>
