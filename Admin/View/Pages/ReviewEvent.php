@@ -1,31 +1,34 @@
+<?php
+include "../../Controller/ReviewEventController.php";
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Review Event | Campus Event Board</title>
-    <link rel="stylesheet" href="CSS/style.css">
-    <script src="JS/review-event.js" defer></script>
+    <link rel="stylesheet" href="../Design/style.css">
+    <script src="../JS/review-event.js" defer></script>
 </head>
 
 <body>
     <div class="container">
         <div class="banner">
-            <img src="Image/Campus Event Board Banner.png" alt="Campus Event Board Banner">
+            <img src="../Image/Campus Event Board Banner.png" alt="Campus Event Board Banner">
         </div>
 
         <nav class="topnav">
-            <a href="login.html">Login</a>
-            <a href="registration.html">Registration</a>
-            <a href="review-event.html" class="active">Review Events</a>
-            <a href="add-event.html">Add Event</a>
-            <a href="add-user.html">Add User</a>
-            <a href="notice.html">Notice</a>
+            <a href="Login.php">Login</a>
+            <a href="Registration.php">Registration</a>
+            <a href="ReviewEvent.php" class="active">Review Events</a>
+            <a href="AddEvent.php">Add Event</a>
+            <a href="AddUser.php">Add User</a>
+            <a href="Notice.php">Notice</a>
         </nav>
 
         <h2>Review Event</h2>
 
-        <form class="review-form" onsubmit="return validateReview()" onreset="clearAllErrors()">
+        <form class="review-form" method="post" action="" onsubmit="return validateReview()" onreset="clearAllErrors()">
 
             <fieldset>
                 <legend>Event Information</legend>
@@ -33,21 +36,21 @@
                     <tr>
                         <td><label for="EventID">Event ID :</label></td>
                         <td>
-                            <input type="text" id="EventID" placeholder="Example: EVT-1234">
+                            <input type="text" id="EventID" name="EventID" placeholder="Example: EVT-1234">
                             <p class="error" id="EventIDError"></p>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="EventTitle">Event Title :</label></td>
                         <td>
-                            <input type="text" id="EventTitle" placeholder="Enter Event Title">
+                            <input type="text" id="EventTitle" name="EventTitle" placeholder="Enter Event Title">
                             <p class="error" id="EventTitleError"></p>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="OrganizerEmail">Organizer Email :</label></td>
                         <td>
-                            <input type="text" id="OrganizerEmail" placeholder="Enter Organizer Email">
+                            <input type="text" id="OrganizerEmail" name="OrganizerEmail" placeholder="Enter Organizer Email">
                             <p class="error" id="OrganizerEmailError"></p>
                         </td>
                     </tr>
@@ -60,7 +63,7 @@
                     <tr>
                         <td><label for="Decision">Decision :</label></td>
                         <td>
-                            <select id="Decision" onchange="toggleReason()">
+                            <select id="Decision" name="Decision" onchange="toggleReason()">
                                 <option value="">Select Decision</option>
                                 <option value="Approve">Approve</option>
                                 <option value="Reject">Reject</option>
@@ -71,7 +74,7 @@
                     <tr>
                         <td><label for="Reason">Rejection Reason :</label></td>
                         <td>
-                            <textarea id="Reason" rows="4" placeholder="Enter reason if rejected"></textarea>
+                            <textarea id="Reason" name="Reason" rows="4" placeholder="Enter reason if rejected"></textarea>
                             <p class="error" id="ReasonError"></p>
                         </td>
                     </tr>

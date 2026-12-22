@@ -79,20 +79,17 @@ function validateAdminLogin() {
         document.getElementById("ResultText").innerHTML = "Please fix the errors marked in red.";
     }
 
-    return false;   // validation-only
+    return valid;
+}
 
-    // ---------- Clear All Errors ----------
+// Clear errors when the form is reset
+function clearAllErrors() {
+    let errors = document.querySelectorAll(".error");
 
-    function clearAllErrors() {
-        let errors = document.querySelectorAll(".error");
-
-        for (let i = 0; i < errors.length; i++) {
-            errors[i].innerHTML = "";
-        }
-
-        document.getElementById("ResultText").className = "";
-        document.getElementById("ResultText").innerHTML = "";
-
-        makeCaptcha();
+    for (let i = 0; i < errors.length; i++) {
+        errors[i].innerHTML = "";
     }
+
+    document.getElementById("ResultText").className = "";
+    document.getElementById("ResultText").innerHTML = "";
 }

@@ -227,6 +227,7 @@ input[type="reset"]:hover {
 .event-error,
 .manage-error,
 .cancel-error {
+  display: block;
   color: #c62828;
   font-size: 13px;
   margin: 4px 0 8px;
@@ -245,6 +246,7 @@ input[type="reset"]:hover {
 }
 
 /* Page Containers */
+.login-container,
 .registration-container,
 .registrations-container,
 .view-registration-container,
@@ -262,6 +264,7 @@ input[type="reset"]:hover {
 }
 
 /* Page Titles */
+.login-heading h2,
 .registration-heading h2,
 .event-container h2,
 .manage-container h2,
@@ -280,6 +283,7 @@ input[type="reset"]:hover {
 }
 
 /* Page Descriptions */
+.login-heading p,
 .registration-heading p,
 .event-subtitle,
 .manage-container > p,
@@ -300,6 +304,7 @@ input[type="reset"]:hover {
 }
 
 /* Common Fieldset Design */
+.login-container fieldset,
 .registration-container fieldset,
 .registrations-container fieldset,
 .view-registration-container fieldset,

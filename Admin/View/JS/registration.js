@@ -9,7 +9,7 @@ function validateRegistration() {
     let Phone = document.getElementById("Phone").value.trim();
     let Gender = document.querySelector('input[name="Gender"]:checked');
     let AdminRole = document.getElementById("AdminRole").value;
-    let Permissions = document.querySelectorAll('input[name="Permission"]:checked');
+    let Permissions = document.querySelectorAll('input[name="Permission[]"]:checked');
     let Username = document.getElementById("Username").value.trim();
     let Password = document.getElementById("Password").value;
     let ConfirmPassword = document.getElementById("ConfirmPassword").value;
@@ -97,7 +97,7 @@ function validateRegistration() {
         result.innerHTML = "Please fix the errors marked in red.";
     }
 
-    return false;   // validation-only: no server yet
+    return valid;
 }
 
 // ---------- Clear All Errors ----------
