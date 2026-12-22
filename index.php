@@ -1,4 +1,6 @@
-
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -29,7 +31,7 @@
 
                 <p>Manage the platform</p>
 
-                <a href="Admin/login.html" class="profile-btn">
+                <a href="Admin/View/Pages/Login.php" class="profile-btn">
                     View Profile →
                 </a>
 
@@ -57,7 +59,7 @@
 
                 <p>Explore university events</p>
 
-                <a href="Student/student.html" class="profile-btn">
+                <a href="Student/View/Pages/StudentLogin.php" class="profile-btn">
                     View Profile →
                 </a>
 
