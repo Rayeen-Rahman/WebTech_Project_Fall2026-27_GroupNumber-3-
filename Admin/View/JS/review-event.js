@@ -73,18 +73,13 @@ function validateReview()
 
     let result = document.getElementById("ResultText");
 
-    if (valid)
-    {
-        result.className = "success";
-        result.innerHTML = "Event review submitted successfully!";
-    }
-    else
+    if (!valid)
     {
         result.className = "failed";
         result.innerHTML = "Please fix the errors marked in red.";
     }
 
-    return false;   // validation-only: no server yet
+    return valid;
 }
 
 // ---------- Clear All Errors ----------
@@ -103,4 +98,27 @@ function clearAllErrors()
     result.innerHTML = "";
 
     document.getElementById("Reason").disabled = false;
+}
+
+// ---------- AJAX Check Event ID ----------
+
+function checkEventID()
+{
+    let eventId = document.getElementById("EventID").value;
+    let response = document.getElementById("EventIDError");
+    let xhttp = new XMLHttpRequest();
+    xhttp.onreadystatechange = function()
+    {
+        if (this.readyState == 4 && this.status == 200)
+        {
+            response.innerHTML = this.responseText;
+        }
+        else if (this.readyState == 4)
+        {
+            response.innerHTML = "Error" + this.responseText;
+        }
+    };
+    xhttp.open("POST", "../../Controller/ReviewEventController.php", true);
+    xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    xhttp.send("checkEventID=1&EventID=" + encodeURIComponent(eventId));
 }

@@ -113,3 +113,22 @@ function clearAllErrors() {
     result.className = "";
     result.innerHTML = "";
 }
+
+// ---------- AJAX Check Username ----------
+
+function checkUser() {
+    let username = document.getElementById("Username").value;
+    let response = document.getElementById("UsernameError");
+    let xhttp = new XMLHttpRequest();
+    xhttp.onreadystatechange = function() {
+        if (this.readyState == 4 && this.status == 200) {
+            response.innerHTML = this.responseText;
+        }
+        else if (this.readyState == 4) {
+            response.innerHTML = "Error" + this.responseText;
+        }
+    };
+    xhttp.open("POST", "../../Controller/RegistrationController.php", true);
+    xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    xhttp.send("checkUser=1&Username=" + encodeURIComponent(username));
+}

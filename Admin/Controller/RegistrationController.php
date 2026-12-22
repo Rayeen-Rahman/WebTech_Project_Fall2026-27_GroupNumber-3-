@@ -117,6 +117,22 @@ $FullNameError = $AdminIDError = $EmailError = $PhoneError = $GenderError = $Adm
 $ResultMessage = "";
 $ResultClass = "";
 
+if(isset($_POST["checkUser"]))
+{
+    $Username = trim($_POST["Username"] ?? "");
+    $UsernameError = validateUsername($Username);
+    if($UsernameError == "")
+    {
+        $db = new Database();
+        if($db->adminExist("", $Username, ""))
+        {
+            $UsernameError = "Username Already Exists";
+        }
+    }
+    echo $UsernameError == "" ? "<span class='success'>Username Available</span>" : $UsernameError;
+    exit();
+}
+
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
     $FullName = trim($_POST["FullName"] ?? "");

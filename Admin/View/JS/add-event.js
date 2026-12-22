@@ -79,3 +79,22 @@ function clearAllErrors() {
     result.className = "";
     result.innerHTML = "";
 }
+
+// ---------- AJAX Check Event Title ----------
+
+function checkEvent() {
+    let title = document.getElementById("EventTitle").value;
+    let response = document.getElementById("EventTitleError");
+    let xhttp = new XMLHttpRequest();
+    xhttp.onreadystatechange = function() {
+        if (this.readyState == 4 && this.status == 200) {
+            response.innerHTML = this.responseText;
+        }
+        else if (this.readyState == 4) {
+            response.innerHTML = "Error" + this.responseText;
+        }
+    };
+    xhttp.open("POST", "../../Controller/AddEventController.php", true);
+    xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    xhttp.send("checkEvent=1&EventTitle=" + encodeURIComponent(title));
+}

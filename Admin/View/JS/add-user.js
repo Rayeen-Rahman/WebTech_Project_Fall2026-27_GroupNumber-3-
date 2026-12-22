@@ -76,16 +76,12 @@ function validateUser() {
 
     let result = document.getElementById("ResultText");
 
-    if (valid) {
-        result.className = "success";
-        result.innerHTML = "User form is valid!";
-    }
-    else {
+    if (!valid) {
         result.className = "failed";
         result.innerHTML = "Please fix the errors marked in red.";
     }
 
-    return false;   // validation-only
+    return valid;
 }
 
 // ---------- Clear All Errors ----------
@@ -100,4 +96,23 @@ function clearAllErrors() {
     let result = document.getElementById("ResultText");
     result.className = "";
     result.innerHTML = "";
+}
+
+// ---------- AJAX Check Username ----------
+
+function checkUsername() {
+    let username = document.getElementById("Username").value;
+    let response = document.getElementById("UsernameError");
+    let xhttp = new XMLHttpRequest();
+    xhttp.onreadystatechange = function() {
+        if (this.readyState == 4 && this.status == 200) {
+            response.innerHTML = this.responseText;
+        }
+        else if (this.readyState == 4) {
+            response.innerHTML = "Error" + this.responseText;
+        }
+    };
+    xhttp.open("POST", "../../Controller/AddUserController.php", true);
+    xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    xhttp.send("checkUser=1&Username=" + encodeURIComponent(username));
 }

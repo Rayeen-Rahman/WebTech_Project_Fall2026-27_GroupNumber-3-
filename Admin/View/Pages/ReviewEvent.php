@@ -27,6 +27,7 @@ include "../../Controller/ReviewEventController.php";
         </nav>
 
         <h2>Review Event</h2>
+        <p style="text-align: center;">Logged in as: <strong><?php echo htmlspecialchars($LoggedInAdmin); ?></strong></p>
 
         <form class="review-form" method="post" action="" onsubmit="return validateReview()" onreset="clearAllErrors()">
 
@@ -36,22 +37,22 @@ include "../../Controller/ReviewEventController.php";
                     <tr>
                         <td><label for="EventID">Event ID :</label></td>
                         <td>
-                            <input type="text" id="EventID" name="EventID" placeholder="Example: EVT-1234">
-                            <p class="error" id="EventIDError"></p>
+                            <input type="text" id="EventID" name="EventID" placeholder="Example: EVT-1234" value="<?php echo htmlspecialchars($EventID); ?>" oninput="checkEventID()">
+                            <p class="error" id="EventIDError"><?php echo $EventIDError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="EventTitle">Event Title :</label></td>
                         <td>
-                            <input type="text" id="EventTitle" name="EventTitle" placeholder="Enter Event Title">
-                            <p class="error" id="EventTitleError"></p>
+                            <input type="text" id="EventTitle" name="EventTitle" placeholder="Enter Event Title" value="<?php echo htmlspecialchars($EventTitle); ?>">
+                            <p class="error" id="EventTitleError"><?php echo $EventTitleError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="OrganizerEmail">Organizer Email :</label></td>
                         <td>
-                            <input type="text" id="OrganizerEmail" name="OrganizerEmail" placeholder="Enter Organizer Email">
-                            <p class="error" id="OrganizerEmailError"></p>
+                            <input type="text" id="OrganizerEmail" name="OrganizerEmail" placeholder="Enter Organizer Email" value="<?php echo htmlspecialchars($OrganizerEmail); ?>">
+                            <p class="error" id="OrganizerEmailError"><?php echo $OrganizerEmailError; ?></p>
                         </td>
                     </tr>
                 </table>
@@ -65,28 +66,54 @@ include "../../Controller/ReviewEventController.php";
                         <td>
                             <select id="Decision" name="Decision" onchange="toggleReason()">
                                 <option value="">Select Decision</option>
-                                <option value="Approve">Approve</option>
-                                <option value="Reject">Reject</option>
+                                <option value="Approve" <?php if($Decision == "Approve") echo "selected"; ?>>Approve</option>
+                                <option value="Reject" <?php if($Decision == "Reject") echo "selected"; ?>>Reject</option>
                             </select>
-                            <p class="error" id="DecisionError"></p>
+                            <p class="error" id="DecisionError"><?php echo $DecisionError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="Reason">Rejection Reason :</label></td>
                         <td>
-                            <textarea id="Reason" name="Reason" rows="4" placeholder="Enter reason if rejected"></textarea>
-                            <p class="error" id="ReasonError"></p>
+                            <textarea id="Reason" name="Reason" rows="4" placeholder="Enter reason if rejected" <?php if($Decision == "Approve") echo "disabled"; ?>><?php echo htmlspecialchars($Reason); ?></textarea>
+                            <p class="error" id="ReasonError"><?php echo $ReasonError; ?></p>
                         </td>
                     </tr>
                 </table>
             </fieldset>
 
-            <p id="ResultText"></p>
+            <p id="ResultText" class="<?php echo ($Message != "") ? "success" : ""; ?>"><?php echo htmlspecialchars($Message); ?></p>
 
             <input type="submit" id="submit" value="Submit Review">
             <input type="reset" id="reset" value="Reset">
 
         </form>
+
+        <?php if(!empty($Reviews)): ?>
+        <fieldset style="max-width: 900px; margin: 20px auto;">
+            <legend>Reviewed Events (Organizer Info via Foreign Key)</legend>
+            <table>
+                <tr>
+                    <th>Event ID</th>
+                    <th>Event Title</th>
+                    <th>Organizer Email</th>
+                    <th>Club Name</th>
+                    <th>Decision</th>
+                    <th>Reason</th>
+                </tr>
+                <?php foreach($Reviews as $rev): ?>
+                <tr>
+                    <td><?php echo htmlspecialchars($rev["event_code"]); ?></td>
+                    <td><?php echo htmlspecialchars($rev["event_title"]); ?></td>
+                    <td><?php echo htmlspecialchars($rev["organizer_email"]); ?></td>
+                    <td><?php echo htmlspecialchars($rev["club_name"]); ?></td>
+                    <td><?php echo htmlspecialchars($rev["decision"]); ?></td>
+                    <td><?php echo htmlspecialchars($rev["reason"] ?? ""); ?></td>
+                </tr>
+                <?php endforeach; ?>
+            </table>
+        </fieldset>
+        <?php endif; ?>
 
         <footer>
             <p>Campus Event Board | Admin Portal</p>

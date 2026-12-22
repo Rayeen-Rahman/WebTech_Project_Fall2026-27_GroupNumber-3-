@@ -48,16 +48,12 @@ function validateNotice() {
 
     let result = document.getElementById("ResultText");
 
-    if (valid) {
-        result.className = "success";
-        result.innerHTML = "Notice form is valid!";
-    }
-    else {
+    if (!valid) {
         result.className = "failed";
         result.innerHTML = "Please fix the errors marked in red.";
     }
 
-    return false;   // validation-only
+    return valid;
 }
 
 // ---------- Clear All Errors ----------
@@ -72,4 +68,23 @@ function clearAllErrors() {
     let result = document.getElementById("ResultText");
     result.className = "";
     result.innerHTML = "";
+}
+
+// ---------- AJAX Check Notice Title ----------
+
+function checkNotice() {
+    let title = document.getElementById("NoticeTitle").value;
+    let response = document.getElementById("NoticeTitleError");
+    let xhttp = new XMLHttpRequest();
+    xhttp.onreadystatechange = function() {
+        if (this.readyState == 4 && this.status == 200) {
+            response.innerHTML = this.responseText;
+        }
+        else if (this.readyState == 4) {
+            response.innerHTML = "Error" + this.responseText;
+        }
+    };
+    xhttp.open("POST", "../../Controller/NoticeController.php", true);
+    xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    xhttp.send("checkNotice=1&NoticeTitle=" + encodeURIComponent(title));
 }
