@@ -45,7 +45,7 @@ session_start();
 
                 <p>Create and manage events</p>
 
-                <a href="Organizer/page/organizer-login.html" class="profile-btn">
+                <a href="Organizer/View/page/organizer-login.php" class="profile-btn">
                  View Profile →
                  </a>
 
@@ -73,7 +73,7 @@ session_start();
 
                 <p>Browse public events</p>
 
-                <a href="Guest/Guest/index.html" class="profile-btn">
+                <a href="GuestFinal/View/Pages/index.php" class="profile-btn">
                     View Profile →
                 </a>
 
