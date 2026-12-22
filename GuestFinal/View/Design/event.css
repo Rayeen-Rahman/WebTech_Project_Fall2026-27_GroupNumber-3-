@@ -1,4 +1,6 @@
-/* Event Details Page */
+* {
+    box-sizing: border-box;
+}
 
 body {
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
@@ -17,7 +19,6 @@ body {
 }
 
 /* Navbar */
-
 .navbar {
     background-color: #203e87;
     color: white;
@@ -42,7 +43,6 @@ body {
 }
 
 /* Event Banner */
-
 .event-banner {
     background-color: #d1d5db;
     border: 3px solid #97a7ba;
@@ -53,10 +53,30 @@ body {
 
 .event-banner h2 {
     color: #203e87;
+    margin: 0;
+}
+
+.banner-tag {
+    display: none;
+    margin: 8px 0 0;
+    font-size: 15px;
+    font-weight: bold;
+    color: #203e87;
+}
+
+.banner-tag.is-visible {
+    display: block;
+}
+
+.form-error {
+    background-color: #fee2e2;
+    border: 1px solid #ef4444;
+    color: #991b1b;
+    padding: 10px 14px;
+    margin-top: 15px;
 }
 
 /* Event Information Layout */
-
 .event-layout {
     overflow: hidden;
     margin-top: 20px;
@@ -67,7 +87,7 @@ body {
     background-color: white;
     border: 2px solid #687386;
     width: 52%;
-    height: 270px;
+    min-height: 270px;
     padding: 20px;
     float: left;
 }
@@ -81,13 +101,12 @@ body {
     background-color: white;
     border: 2px solid #687386;
     width: 39%;
-    height: 270px;
+    min-height: 270px;
     padding: 20px;
     float: right;
 }
 
 /* Countdown Box */
-
 .countdown-box {
     background-color: #dceaff;
     border: 2px solid #203e87;
@@ -102,7 +121,6 @@ body {
 }
 
 /* Seats Box */
-
 .seats-box {
     background-color: #dcfce7;
     border: 2px solid #16a34a;
@@ -117,7 +135,6 @@ body {
 }
 
 /* Login Button */
-
 .loginButton {
     background-color: orange;
     color: black;
@@ -133,8 +150,12 @@ body {
     background-color: #203e87;
     color: white;
 }
-#techBanner,
-#sportsBanner,
-#culturalBanner {
-    display: none;
+
+@media (max-width: 800px) {
+    .event-info,
+    .event-side {
+        width: 100%;
+        float: none;
+        margin-bottom: 16px;
+    }
 }
