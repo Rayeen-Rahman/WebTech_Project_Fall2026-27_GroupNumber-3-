@@ -10,6 +10,7 @@ include "../../Controller/organizer-cancel-events-controller.php";
     <title>Cancel Event</title>
 
     <link rel="stylesheet" href="../css/style.css?v=<?php echo filemtime('../css/style.css'); ?>" />
+    <script src="../js/checkEventID.js" defer></script>
   </head>
 
   <body>
@@ -52,6 +53,7 @@ include "../../Controller/organizer-cancel-events-controller.php";
             id="eventID"
             name="eventID"
             placeholder="Enter event ID"
+            onblur="checkEventID()"
             value="<?php echo htmlspecialchars($eventID ?? ''); ?>"
           />
           <p id="idError" class="cancel-error"><?php echo $idError ?? ''; ?></p>

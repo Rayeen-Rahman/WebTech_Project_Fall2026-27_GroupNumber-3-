@@ -112,6 +112,23 @@ if (isset($_COOKIE["last_managed_event"])) {
     $eventID = $_COOKIE["last_managed_event"];
 }
 
+// AJAX Check Event ID
+if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["checkEvent"])) {
+    $eventID = trim($_POST["eventID"] ?? "");
+    $idErr = validateEventID($eventID);
+    if ($idErr !== "") {
+        echo $idErr;
+        exit();
+    }
+    $db = new Database();
+    if ($db->eventExistsById($eventID)) {
+        echo "Event ID found";
+    } else {
+        echo "Event ID not found";
+    }
+    exit();
+}
+
 // POST Method
 if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
     $eventID = trim($_POST["eventID"] ?? "");

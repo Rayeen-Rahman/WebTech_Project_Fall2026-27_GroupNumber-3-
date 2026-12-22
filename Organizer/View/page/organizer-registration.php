@@ -11,6 +11,9 @@ include "../../Controller/organizer-registration-controller.php";
     <title>Organizer Registration</title>
 
     <link rel="stylesheet" href="../css/style.css?v=<?php echo filemtime('../css/style.css'); ?>">
+    <script src="../js/checkOrganizer.js" defer></script>
+    <script src="../js/checkEmail.js" defer></script>
+    <script src="../js/checkPhone.js" defer></script>
 </head>
 
 <body>
@@ -68,6 +71,7 @@ include "../../Controller/organizer-registration-controller.php";
                            id="OrganizerID"
                            name="OrganizerID"
                            placeholder="Enter organizer ID"
+                           onblur="checkOrganizer()"
                            value="<?php echo htmlspecialchars($OrganizerID); ?>">
 
                     <span class="error" id="OrganizerIDError">
@@ -118,6 +122,7 @@ include "../../Controller/organizer-registration-controller.php";
                            id="Email"
                            name="Email"
                            placeholder="Enter email"
+                           onblur="checkEmail()"
                            value="<?php echo htmlspecialchars($Email); ?>">
 
                     <span class="error" id="EmailError">
@@ -132,6 +137,7 @@ include "../../Controller/organizer-registration-controller.php";
                            id="Phone"
                            name="Phone"
                            placeholder="Enter phone number"
+                           onblur="checkPhone()"
                            value="<?php echo htmlspecialchars($Phone); ?>">
 
                     <span class="error" id="PhoneError">

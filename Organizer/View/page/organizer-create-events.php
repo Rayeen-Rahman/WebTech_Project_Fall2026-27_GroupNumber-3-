@@ -10,6 +10,7 @@ include "../../Controller/organizer-create-events-controller.php";
     <title>Create Event</title>
 
     <link rel="stylesheet" href="../css/style.css?v=<?php echo filemtime('../css/style.css'); ?>" />
+    <script src="../js/checkEventTitle.js" defer></script>
   </head>
 
   <body>
@@ -52,6 +53,7 @@ include "../../Controller/organizer-create-events-controller.php";
             id="eventTitle"
             name="eventTitle"
             placeholder="Enter event title"
+            onblur="checkEventTitle()"
             value="<?php echo htmlspecialchars($eventTitle); ?>"
           />
           <p id="titleError" class="event-error"><?php echo $titleError; ?></p>

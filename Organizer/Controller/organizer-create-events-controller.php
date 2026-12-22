@@ -95,6 +95,23 @@ if (isset($_COOKIE["remember_event"])) {
     $Remember = true;
 }
 
+// AJAX Check Event Title
+if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["checkEventTitle"])) {
+    $eventTitle = trim($_POST["eventTitle"] ?? "");
+    $titleErr = validateEventTitle($eventTitle);
+    if ($titleErr !== "") {
+        echo $titleErr;
+        exit();
+    }
+    $db = new Database();
+    if ($db->eventTitleExist($eventTitle)) {
+        echo "Event title already exists";
+    } else {
+        echo "Event title available";
+    }
+    exit();
+}
+
 // POST Method
 if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
     $eventTitle = trim($_POST["eventTitle"] ?? "");
@@ -126,7 +143,9 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
 
     {
         $db = new Database();
-        if ($db->eventExist($eventTitle, $eventDate, $venue)) {
+        if ($db->eventTitleExist($eventTitle)) {
+            $titleError = "Event title already exists.";
+        } else if ($db->eventExist($eventTitle, $eventDate, $venue)) {
             $titleError = "This event already exists at the same date and venue.";
         } else if ($db->createEvent($eventTitle, $eventDate, $eventTime, $venue, $category, $seats, $description)) {
             $_SESSION["event_created"] = true;

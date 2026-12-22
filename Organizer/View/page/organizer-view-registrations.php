@@ -10,6 +10,7 @@ include "../../Controller/organizer-view-registrations-controller.php";
     <title>View Registrations</title>
 
     <link rel="stylesheet" href="../css/style.css?v=<?php echo filemtime('../css/style.css'); ?>" />
+    <script src="../js/checkEventID.js" defer></script>
   </head>
 
   <body>
@@ -57,6 +58,7 @@ include "../../Controller/organizer-view-registrations-controller.php";
             id="eventID"
             name="eventID"
             placeholder="Enter event ID"
+            onblur="checkEventID()"
             value="<?php echo htmlspecialchars($eventID ?? ''); ?>"
           />
 
