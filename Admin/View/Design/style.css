@@ -208,6 +208,10 @@ input[type="checkbox"] {
     border: 1px solid #b00000;
 }
 
+.error .success {
+    color: #1b6e1b;
+}
+
 /* Buttons */
 
 #submit,

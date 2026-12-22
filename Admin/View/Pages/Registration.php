@@ -107,21 +107,21 @@ include "../../Controller/RegistrationController.php";
                     <tr>
                         <td><label for="Username">Username :</label></td>
                         <td>
-                            <input type="text" id="Username" name="Username" placeholder="Enter Username" value="<?php echo htmlspecialchars($Username); ?>" oninput="checkUser()">
+                            <input type="text" id="Username" name="Username" placeholder="Enter Username" value="<?php echo htmlspecialchars($Username); ?>" oninput="checkUser()" autocomplete="off">
                             <p class="error" id="UsernameError"><?php echo $UsernameError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="Password">Password :</label></td>
                         <td>
-                            <input type="password" id="Password" name="Password" placeholder="Enter Password">
+                            <input type="password" id="Password" name="Password" placeholder="Enter Password" autocomplete="new-password">
                             <p class="error" id="PasswordError"><?php echo $PasswordError; ?></p>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="ConfirmPassword">Confirm Password :</label></td>
                         <td>
-                            <input type="password" id="ConfirmPassword" name="ConfirmPassword" placeholder="Confirm Password">
+                            <input type="password" id="ConfirmPassword" name="ConfirmPassword" placeholder="Confirm Password" autocomplete="new-password">
                             <p class="error" id="ConfirmPasswordError"><?php echo $ConfirmPasswordError; ?></p>
                         </td>
                     </tr>
