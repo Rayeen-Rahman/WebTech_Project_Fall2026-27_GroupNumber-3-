@@ -107,7 +107,7 @@ include "../../Controller/RegistrationController.php";
                     <tr>
                         <td><label for="Username">Username :</label></td>
                         <td>
-                            <input type="text" id="Username" name="Username" placeholder="Enter Username" value="<?php echo htmlspecialchars($Username); ?>">
+                            <input type="text" id="Username" name="Username" placeholder="Enter Username" value="<?php echo htmlspecialchars($Username); ?>" oninput="checkUser()">
                             <p class="error" id="UsernameError"><?php echo $UsernameError; ?></p>
                         </td>
                     </tr>
